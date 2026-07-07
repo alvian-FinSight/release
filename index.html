@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1533" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>FInSight — See Your Financial Future</title>
+<style>
+  :root{
+    --blue:#3b82f6; --blue-dark:#60a5fa; --blue-bg:#152447;
+    --green:#34d399; --green-bg:#0d2b28; --green-border:#164e42;
+    --amber:#fbbf24; --amber-bg:#332208; --amber-border:#5a4110;
+    --red:#f87171; --red-bg:#3a1518; --red-border:#5c2226;
+    --ink:#e7ecf7; --sub:#9aa8c7; --faint:#8892b0;
+    --line:#22345e; --line-soft:#1a2a4d;
+    --card:#0f1c3d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:linear-gradient(160deg,#050b1e 0%,#0a1533 100%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:24px 12px 50px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app-wrap{width:100%; max-width:420px; display:flex; flex-direction:column; align-items:center; gap:14px;}
+  .app-meta{text-align:center;}
+  .app-meta .t1{font-size:13px; font-weight:700; color:var(--sub);}
+  .app-meta .t2{font-size:11px; color:var(--faint); margin-top:2px; line-height:1.5;}
+
+  .phone{
+    width:100%; max-width:390px; min-height:780px;
+    background:#0a1633; border-radius:32px; border:1px solid var(--line);
+    box-shadow:0 24px 70px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(59,130,246,.06);
+    overflow:hidden; display:flex; flex-direction:column; position:relative;
+  }
+  .screen-header{padding:20px 22px 10px; border-bottom:1px solid var(--line-soft); display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .eyebrow{font-size:11px; letter-spacing:2px; font-weight:700; color:var(--faint); text-transform:uppercase;}
+  .back-btn{background:none; border:none; color:var(--sub); font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; padding:4px 0;}
+  .screen-body{padding:18px 22px; flex:1; overflow-y:auto;}
+  .screen-body.center{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+
+  h1.big{font-size:34px; font-weight:800; margin:0 0 4px;}
+  h1.big .accent{color:var(--blue-dark);}
+  .logo-f{color:var(--ink);}
+  .logo-i{color:#ff3b3b;}
+  .logo-n{color:#f8fafc; -webkit-text-stroke:0.6px #64748b;}
+  .logo-sight{color:var(--ink);}
+  .tagline{font-size:14px; color:var(--sub); margin-bottom:8px;}
+  .live-dot{font-size:12px; color:var(--green); font-weight:700; margin-bottom:80px;}
+
+  .btn{width:100%; padding:14px 20px; border-radius:14px; border:none; font-weight:700; font-size:14px; cursor:pointer; transition:transform .08s ease, opacity .15s ease; font-family:inherit;}
+  .btn:active{transform:scale(0.98);}
+  .btn:disabled{opacity:.4; cursor:not-allowed;}
+  .btn-primary{background:var(--blue); color:#04102b;}
+  .btn-primary:hover:not(:disabled){background:var(--blue-dark);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn-ghost:hover{background:var(--line-soft);}
+  .btn-danger-ghost{background:transparent; color:var(--red); border:1px solid var(--red-border);}
+  .btn-row{display:flex; flex-direction:column; gap:10px; width:100%;}
+
+  .goal-option{display:flex; align-items:center; gap:12px; padding:14px; border-radius:14px; border:1px solid var(--line); background:var(--card); cursor:pointer; text-align:left; margin-bottom:10px; transition:border-color .12s, background .12s; font-family:inherit; color:var(--ink); width:100%;}
+  .goal-option.selected{border:1.5px solid var(--blue); background:var(--blue-bg);}
+  .goal-icon{font-size:22px;}
+  .goal-text{flex:1;}
+  .goal-title{font-size:13.5px; font-weight:700; color:var(--ink);}
+  .goal-sub{font-size:11.5px; color:var(--sub);}
+  .goal-check{width:20px; height:20px; border-radius:50%; border:1.5px solid var(--faint); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:12px; color:#04102b;}
+  .goal-check.checked{background:var(--blue); border:none;}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px;}
+  .card + .card{margin-top:10px;}
+  .card-label{font-size:10px; font-weight:700; letter-spacing:1px; color:var(--faint); text-transform:uppercase; margin-bottom:6px;}
+  .card-value{font-size:22px; font-weight:800;}
+  .card-sub{font-size:11px; color:var(--sub); margin-top:4px;}
+  .stat-row{display:flex; gap:10px; margin-bottom:10px;}
+  .stat-row .card{flex:1; margin:0; min-width:0;}
+
+  .green{color:var(--green);} .red{color:var(--red);} .amber{color:var(--amber);} .blue-t{color:var(--blue-dark);}
+
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .greet-sm{font-size:12px; color:var(--sub);}
+  .greet-name{font-size:17px; font-weight:800;}
+  .avatar{width:32px; height:32px; border-radius:50%; background:var(--blue); color:#04102b; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .pill{font-size:10px; font-weight:700; padding:4px 8px; border-radius:20px;}
+  .pill-red{background:var(--red-bg); color:var(--red);}
+  .pill-green{background:var(--green-bg); color:var(--green);}
+  .topbar-actions{display:flex; gap:8px; align-items:center;}
+
+  .health-score-value{font-size:34px; font-weight:800;}
+  .insight-card{background:var(--green-bg); border:1px solid var(--green-border);}
+  .insight-card.warn{background:var(--amber-bg); border:1px solid var(--amber-border);}
+  .insight-card.danger{background:var(--red-bg); border:1px solid var(--red-border);}
+  .insight-flex{display:flex; gap:10px;}
+  .insight-title{font-size:12.5px; font-weight:700; margin-bottom:2px;}
+  .insight-card .insight-title{color:#5eead4;}
+  .insight-card.warn .insight-title{color:var(--amber);}
+  .insight-card.danger .insight-title{color:var(--red);}
+  .insight-text{font-size:12px; color:var(--sub);}
+
+  .section-label{font-size:11px; font-weight:700; color:var(--faint); letter-spacing:1px; margin:16px 0 10px; text-transform:uppercase;}
+  .action-card{display:flex; gap:10px; align-items:center; cursor:pointer;}
+  .action-icon{font-size:20px;}
+  .action-title{font-size:13px; font-weight:700;}
+  .action-sub{font-size:11.5px; color:var(--sub);}
+  .empty-state{text-align:center; padding:20px 10px; color:var(--faint); font-size:12.5px;}
+
+  .bottom-nav{margin-top:auto; display:flex; border-top:1px solid var(--line-soft); padding:6px 2px calc(6px + env(safe-area-inset-bottom)); background:#0a1633;}
+  .nav-btn{flex:1; min-height:48px; border:none; background:transparent; padding:6px 1px; cursor:pointer; font-size:10.5px; font-weight:500; color:var(--faint); font-family:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;}
+  .nav-btn .nav-icon{font-size:17px;}
+  .nav-btn.active{font-weight:700; color:var(--blue-dark);}
+
+  .tab-row{display:flex; gap:6px; margin-bottom:14px;}
+  .tab-btn{flex:1; padding:8px 4px; border-radius:10px; border:none; background:transparent; font-weight:700; font-size:12.5px; cursor:pointer; color:var(--faint); font-family:inherit;}
+  .tab-btn.active-opt{background:var(--blue-bg); color:var(--green);}
+  .tab-btn.active-base{background:var(--blue-bg); color:var(--blue-dark);}
+  .tab-btn.active-crisis{background:var(--blue-bg); color:var(--red);}
+
+  .chart-legend{display:flex; gap:12px; margin-top:8px; font-size:10.5px;}
+  .chart-axis{display:flex; justify-content:space-between; font-size:9.5px; color:var(--faint); margin-top:4px;}
+
+  .field-block{margin-bottom:16px;}
+  .step-indicator{display:flex; align-items:center; gap:6px; margin-bottom:14px;}
+  .step-dot{flex:1; height:4px; border-radius:2px; background:var(--line-soft);}
+  .step-dot.done{background:var(--blue);}
+  .step-dot.current{background:var(--blue-dark);}
+  .step-label{font-size:11px; color:var(--faint); margin-bottom:14px; font-weight:600;}
+  .field-label{font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:6px; display:block;}
+  .field-hint{font-size:11px; color:var(--faint); margin-top:5px;}
+  .field-error{font-size:11px; color:var(--red); margin-top:5px; display:none;}
+  .field-error.show{display:block;}
+  .text-input{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+    background:var(--line-soft); color:var(--ink); font-size:14px; font-family:inherit;
+    outline:none; transition:border-color .12s;
+  }
+  .text-input:focus{border-color:var(--blue);}
+  .text-input.error{border-color:var(--red);}
+  .input-prefix-wrap{position:relative;}
+  .input-prefix{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--faint); font-size:14px; pointer-events:none;}
+  .input-prefix-wrap .text-input{padding-left:38px;}
+  .select-input{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+    background:var(--line-soft); color:var(--ink); font-size:14px; font-family:inherit; outline:none;
+  }
+
+  .slider-block{margin-bottom:16px;}
+  .slider-top{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;}
+  .slider-top .val{font-weight:700; color:var(--blue-dark);}
+  input[type=range]{width:100%; accent-color:var(--blue);}
+
+  .bias-row{display:flex; justify-content:space-between; align-items:center; padding:12px 2px; border-bottom:1px solid var(--line-soft); font-size:13px;}
+  .bias-name{font-weight:600;}
+  .bias-level{font-weight:700; font-size:11.5px;}
+
+  .gauge-wrap{display:flex; justify-content:center; margin-bottom:20px;}
+  .gauge{width:130px; height:130px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .gauge-inner{width:100px; height:100px; border-radius:50%; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .gauge-score{font-size:28px; font-weight:800;}
+  .gauge-caption{font-size:9.5px; color:var(--faint);}
+
+  .progress-track{height:10px; border-radius:20px; background:var(--line-soft); overflow:hidden;}
+  .progress-fill{height:100%; background:var(--blue); transition:width .4s ease;}
+
+  .macro-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;}
+  .macro-card .icon{font-size:16px; margin-bottom:6px;}
+  .macro-change-up{color:var(--red); font-size:11px; font-weight:600;}
+  .macro-change-down{color:var(--green); font-size:11px; font-weight:600;}
+
+  .risk-bar{display:flex; gap:4px;}
+  .risk-seg{flex:1; text-align:center; font-size:9px; padding:6px 2px; border-radius:6px; background:var(--line-soft); color:var(--faint); font-weight:700;}
+  .risk-seg.active{background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border);}
+
+  .impact-row{display:flex; justify-content:space-between; gap:10px; padding:10px 2px; border-bottom:1px solid var(--line-soft); font-size:12px;}
+  .impact-label{flex:1;}
+  .impact-value{font-weight:700; white-space:nowrap;}
+
+  .twin-avatar-row{display:flex; gap:12px; align-items:center;}
+  .twin-avatar{width:46px; height:46px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:20px;}
+  .twin-name{font-size:13.5px; font-weight:700;}
+  .twin-updated{font-size:11px; color:var(--faint);}
+  .tag-row{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
+  .tag{font-size:10.5px; font-weight:600; color:var(--blue-dark); background:var(--blue-bg); padding:4px 10px; border-radius:20px;}
+
+  .jumpnav{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; max-width:390px;}
+  .jump-btn{font-size:11px; padding:6px 12px; border-radius:20px; border:1px solid var(--line); background:var(--card); color:var(--sub); font-weight:600; cursor:pointer; font-family:inherit;}
+  .jump-btn.active{border:1.5px solid var(--blue); background:var(--blue-bg); color:var(--blue-dark);}
+
+  .screen{display:none;}
+  .screen.active{display:flex; flex-direction:column; flex:1;}
+
+  .disclaimer{font-size:10px; color:var(--faint); text-align:center; margin-top:2px; line-height:1.6;}
+
+  .toast{
+    position:absolute; left:16px; right:16px; bottom:76px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 14px;
+    display:flex; gap:10px; align-items:flex-start; box-shadow:0 12px 30px rgba(0,0,0,.4);
+    transform:translateY(20px); opacity:0; pointer-events:none; transition:all .25s ease;
+    z-index:50;
+  }
+  .toast.show{transform:translateY(0); opacity:1;}
+  .toast-icon{font-size:16px;}
+  .toast-text{font-size:12px; color:var(--ink); flex:1;}
+
+  .notif-badge{
+    position:absolute; top:-4px; right:-4px; width:8px; height:8px; border-radius:50%;
+    background:var(--red); border:2px solid #0a1633;
+  }
+  .notif-btn{position:relative; background:none; border:none; color:var(--ink); font-size:16px; cursor:pointer; padding:4px;}
+
+  .notif-panel{position:absolute; inset:0; background:#0a1633; z-index:40; display:none; flex-direction:column;}
+  .notif-panel.open{display:flex;}
+
+  .chat-fab{
+    position:absolute; right:16px; bottom:calc(88px + env(safe-area-inset-bottom)); height:44px; padding:0 16px 0 12px; border-radius:24px;
+    background:var(--blue); color:#04102b; border:none; cursor:grab;
+    box-shadow:0 8px 24px rgba(59,130,246,.4); z-index:45; display:flex; align-items:center; gap:7px;
+    transition:transform .15s ease, box-shadow .15s ease; font-family:inherit;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  .chat-fab .chat-fab-icon{font-size:19px; line-height:1; pointer-events:none;}
+  .chat-fab .chat-fab-label{font-size:12px; font-weight:800; white-space:nowrap; pointer-events:none;}
+  .chat-fab:active{transform:scale(0.94);}
+  .chat-fab.hidden{display:none;}
+  .chat-fab.dragging{cursor:grabbing; transition:none; box-shadow:0 12px 32px rgba(59,130,246,.55); transform:scale(1.04);}
+
+  .chat-panel{position:absolute; inset:0; background:#0a1633; z-index:55; display:none; flex-direction:column;}
+  .chat-panel.open{display:flex;}
+  .chat-header{padding:18px 20px 14px; border-bottom:1px solid var(--line-soft); display:flex; align-items:center; gap:10px;}
+  .chat-avatar{width:34px; height:34px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:16px;}
+  .chat-header-title{font-size:14px; font-weight:800;}
+  .chat-header-sub{font-size:10.5px; color:var(--faint);}
+  .chat-close{margin-left:auto; background:none; border:none; color:var(--sub); font-size:20px; cursor:pointer; padding:4px;}
+
+  .chat-messages{flex:1; overflow-y:auto; padding:16px 16px 8px; display:flex; flex-direction:column; gap:10px;}
+  .chat-bubble{max-width:82%; padding:10px 13px; border-radius:16px; font-size:12.5px; line-height:1.55;}
+  .chat-bubble.bot{background:var(--card); border:1px solid var(--line); color:var(--ink); align-self:flex-start; border-bottom-left-radius:4px;}
+  .chat-bubble.user{background:var(--blue); color:#04102b; align-self:flex-end; border-bottom-right-radius:4px; font-weight:600;}
+  .chat-bubble.bot strong{color:var(--blue-dark);}
+
+  .chat-quickreplies{display:flex; flex-wrap:wrap; gap:6px; padding:4px 16px 12px;}
+  .chat-chip{font-size:11px; padding:7px 12px; border-radius:16px; border:1px solid var(--line); background:var(--card); color:var(--sub); cursor:pointer; font-family:inherit; font-weight:600;}
+  .chat-chip:hover{border-color:var(--blue);}
+
+  .chat-input-row{display:flex; gap:8px; padding:12px 16px; border-top:1px solid var(--line-soft);}
+  .chat-input{flex:1; padding:11px 14px; border-radius:20px; border:1px solid var(--line); background:var(--line-soft); color:var(--ink); font-size:13px; font-family:inherit; outline:none;}
+  .chat-input:focus{border-color:var(--blue);}
+  .chat-send{width:40px; height:40px; border-radius:50%; background:var(--blue); color:#04102b; border:none; font-size:16px; cursor:pointer; flex-shrink:0;}
+  .chat-send:disabled{opacity:.4; cursor:not-allowed;}
+
+  .chat-disclaimer-line{font-size:9.5px; color:var(--faint); text-align:center; padding:0 16px 10px; line-height:1.5;}
+
+  .confirm-modal-overlay{position:absolute; inset:0; background:rgba(3,8,22,.7); z-index:70; display:none; align-items:flex-end;}
+  .confirm-modal-overlay.open{display:flex;}
+  .confirm-modal-card{
+    width:100%; background:var(--card); border-top:1px solid var(--line); border-radius:20px 20px 0 0;
+    padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+    animation:slideUp .2s ease;
+  }
+  @keyframes slideUp{from{transform:translateY(100%);} to{transform:translateY(0);}}
+  .confirm-modal-title{font-size:15px; font-weight:800; margin-bottom:8px;}
+  .confirm-modal-body{font-size:13px; color:var(--sub); line-height:1.6; margin-bottom:18px;}
+  .confirm-modal-actions{display:flex; flex-direction:column; gap:10px;}
+  .notif-item{padding:14px 22px; border-bottom:1px solid var(--line-soft); display:flex; gap:10px;}
+  .notif-item .dot{width:8px; height:8px; border-radius:50%; margin-top:5px; flex-shrink:0;}
+  .notif-item-title{font-size:13px; font-weight:700; margin-bottom:2px;}
+  .notif-item-body{font-size:12px; color:var(--sub); line-height:1.5;}
+  .notif-item-time{font-size:10px; color:var(--faint); margin-top:4px;}
+
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-thumb{background:#2a3d6b; border-radius:10px;}
+
+  @media (max-width:400px){
+    .phone{border-radius:0; min-height:100vh;}
+    body{padding:0;}
+    .app-meta, .jumpnav, .disclaimer{display:none;}
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:#0a1533; color:#e7ecf7; font-family:sans-serif; text-align:center; padding:24px;">
+    <div style="max-width:360px;">
+      <h2 style="margin-bottom:12px;">JavaScript diperlukan</h2>
+      <p style="color:#9aa8c7; line-height:1.6; font-size:14px;">
+        Aplikasi ini tidak bisa berjalan karena JavaScript dinonaktifkan atau diblokir oleh browser/viewer yang kamu pakai.<br/><br/>
+        Coba: (1) buka file ini dari folder Download menggunakan Chrome/Safari langsung, bukan dari dalam aplikasi chat (WhatsApp/Telegram), atau (2) aktifkan JavaScript di pengaturan browser.
+      </p>
+    </div>
+  </div>
+</noscript>
+
+
+<div class="app-wrap">
+  <div class="app-meta">
+    <div class="t1">FInSight — Prototipe Siap Pakai</div>
+    <div class="t2">Semua perhitungan finansial (simulasi, pension gap, debt ratio) berjalan nyata di perangkat Anda.<br/>Data pasar &amp; institusi bersifat simulasi (dummy) — belum terhubung ke API bank/BI sungguhan.</div>
+  </div>
+
+  <div class="phone" id="phone-shell">
+
+    <!-- NOTIFICATION PANEL (overlay) -->
+    <div class="notif-panel" id="notif-panel">
+      <div class="screen-header">
+        <span class="eyebrow">NOTIFIKASI</span>
+        <button class="back-btn" onclick="closeNotifPanel()">Tutup</button>
+      </div>
+      <div class="screen-body" id="notif-list"></div>
+    </div>
+
+    <!-- FLOATING CHAT BUTTON -->
+    <button class="chat-fab hidden" id="chat-fab" aria-label="Buka chat Sahabat FInSight, dapat digeser">
+      <span class="chat-fab-icon">🧑‍💼</span><span class="chat-fab-label">Sahabat FInSight</span>
+    </button>
+
+    <!-- AI ASSISTANT CHAT PANEL -->
+    <div class="chat-panel" id="chat-panel">
+      <div class="chat-header">
+        <div class="chat-avatar">🧑‍💼</div>
+        <div>
+          <div class="chat-header-title">Sahabat FInSight</div>
+          <div class="chat-header-sub">Menjawab dari data profilmu · Rule-based, bukan AI generatif</div>
+        </div>
+        <button class="chat-close" onclick="closeChatPanel()" aria-label="Tutup chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-quickreplies" id="chat-quickreplies"></div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Tanya soal keuanganmu..." onkeydown="if(event.key==='Enter') sendChatMessage();">
+        <button class="chat-send" onclick="sendChatMessage()" aria-label="Kirim pesan">➤</button>
+      </div>
+      <div class="chat-disclaimer-line">Asisten ini menjawab berdasarkan data & aturan di aplikasi, bukan nasihat keuangan profesional.</div>
+    </div>
+
+    <!-- 00 WELCOME BACK (returning user) -->
+    <div class="screen" id="screen-welcome">
+      <div class="screen-body center" style="flex:1;">
+        <span class="eyebrow" style="margin-bottom:40px;">SELAMAT DATANG KEMBALI</span>
+        <h1 class="big"><span class="logo-f">F</span><span class="logo-i">I</span><span class="logo-n">n</span><span class="logo-sight">Sight</span></h1>
+        <div class="tagline" id="welcome-name">Halo kembali!</div>
+        <div style="height:60px;"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goTo('dashboard')">Lanjutkan ke Dashboard →</button>
+          <button class="btn btn-ghost" onclick="confirmResetProfile()">Mulai data baru</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 SPLASH -->
+    <div class="screen" id="screen-splash">
+      <div class="screen-body center" style="flex:1;">
+        <span class="eyebrow" style="margin-bottom:100px;">01 / SPLASH</span>
+        <h1 class="big"><span class="logo-f">F</span><span class="logo-i">I</span><span class="logo-n">n</span><span class="logo-sight">Sight</span></h1>
+        <div class="tagline">See Your Financial Future</div>
+        <div style="font-size:11px; color:var(--faint); letter-spacing:0.5px; margin-bottom:6px; line-height:1.6; max-width:280px;">
+          <strong style="color:var(--sub);">F</strong>inancial <strong style="color:var(--sub);">In</strong>donesia In<strong style="color:var(--sub);">sight</strong><br/>
+          High Access and Foresight
+        </div>
+        <div class="live-dot">● AI Engine Active</div>
+        <div style="font-size:10.5px; color:var(--faint); margin-top:-6px; margin-bottom:16px;">Mesin AI siap menghitung proyeksi keuanganmu</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goTo('onboarding-goals')">Mulai Perjalanan →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02a ONBOARDING: GOALS -->
+    <div class="screen" id="screen-onboarding-goals">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('splash')">← Kembali</button>
+        <span class="eyebrow">ONBOARDING</span>
+      </div>
+      <div class="screen-body" style="display:flex; flex-direction:column;">
+        <div class="step-label">Langkah 1 dari 4</div>
+        <div class="step-indicator">
+          <div class="step-dot current"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+        </div>
+        <h2 style="font-size:19px; font-weight:800; margin:0 0 4px;">Apa tujuan finansial utamamu?</h2>
+        <div style="font-size:12.5px; color:var(--sub); margin-bottom:18px;">Pilih satu atau lebih. FInSight akan menyesuaikan simulasi untuk kebutuhanmu.</div>
+        <div id="goal-list"></div>
+        <div id="goal-error" class="field-error">Pilih minimal satu tujuan untuk melanjutkan.</div>
+        <div style="margin-top:auto; padding-top:16px;">
+          <button class="btn btn-primary" onclick="submitGoals()">Lanjut →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02b ONBOARDING: PROFIL DASAR -->
+    <div class="screen" id="screen-onboarding-profile">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('onboarding-goals')">← Kembali</button>
+        <span class="eyebrow">ONBOARDING</span>
+      </div>
+      <div class="screen-body" style="display:flex; flex-direction:column;">
+        <div class="step-label">Langkah 2 dari 4</div>
+        <div class="step-indicator">
+          <div class="step-dot done"></div><div class="step-dot current"></div><div class="step-dot"></div><div class="step-dot"></div>
+        </div>
+        <h2 style="font-size:19px; font-weight:800; margin:0 0 4px;">Ceritakan tentang dirimu</h2>
+        <div style="font-size:12.5px; color:var(--sub); margin-bottom:18px;">Data ini dipakai untuk mempersonalisasi simulasi kamu.</div>
+
+        <div class="field-block">
+          <label class="field-label">Nama lengkap</label>
+          <input type="text" class="text-input" id="in-name" placeholder="cth. Budi Santoso" maxlength="60">
+          <div class="field-error" id="err-name">Nama wajib diisi.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Usia</label>
+          <input type="number" class="text-input" id="in-age" placeholder="cth. 30" min="17" max="80">
+          <div class="field-error" id="err-age">Usia harus antara 17–80 tahun.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Kota domisili</label>
+          <input type="text" class="text-input" id="in-city" placeholder="cth. Jakarta" maxlength="40">
+          <div class="field-error" id="err-city">Kota wajib diisi.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Profil risiko investasi</label>
+          <select class="select-input" id="in-risk">
+            <option value="Konservatif">Konservatif — utamakan keamanan modal</option>
+            <option value="Moderat" selected>Moderat — seimbang risiko &amp; return</option>
+            <option value="Agresif">Agresif — utamakan pertumbuhan tinggi</option>
+          </select>
+          <div class="card action-card" style="margin-top:10px; background:var(--blue-bg); border-color:rgba(59,130,246,.3);" onclick="openRiskQuiz('onboarding-profile')">
+            <span class="action-icon">🎯</span>
+            <div style="flex:1;">
+              <div class="action-title">Cek Profil Risiko Keuanganmu</div>
+              <div class="action-sub" id="onb-risk-verified-note">~2 menit · 5 pertanyaan singkat</div>
+            </div>
+            <span style="color:var(--blue-dark); font-size:14px;">›</span>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; padding-top:8px;">
+          <button class="btn btn-primary" onclick="submitProfileBasics()">Lanjut →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02c ONBOARDING: KEUANGAN -->
+    <div class="screen" id="screen-onboarding-finance">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('onboarding-profile')">← Kembali</button>
+        <span class="eyebrow">ONBOARDING</span>
+      </div>
+      <div class="screen-body" style="display:flex; flex-direction:column;">
+        <div class="step-label">Langkah 3 dari 4</div>
+        <div class="step-indicator">
+          <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot current"></div><div class="step-dot"></div>
+        </div>
+        <h2 style="font-size:19px; font-weight:800; margin:0 0 4px;">Kondisi keuangan saat ini</h2>
+        <div style="font-size:12.5px; color:var(--sub); margin-bottom:18px;">Perkiraan saja tidak masalah — kamu bisa ubah kapan saja nanti.</div>
+
+        <div class="field-block">
+          <label class="field-label">Total aset (tabungan, investasi, properti)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-assets" placeholder="2.400.000.000">
+          </div>
+          <div class="field-error" id="err-assets">Masukkan angka aset yang valid (boleh 0).</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Total liabilitas (KPR, kredit, cicilan)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-liabilities" placeholder="1.160.000.000">
+          </div>
+          <div class="field-error" id="err-liabilities">Masukkan angka liabilitas yang valid (boleh 0).</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Arus kas bersih per bulan</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-cashflow" placeholder="6.800.000">
+          </div>
+          <div class="field-hint">Pemasukan dikurangi semua pengeluaran bulanan.</div>
+          <div class="field-error" id="err-cashflow">Masukkan angka arus kas yang valid.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Tabungan/investasi rutin per bulan</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-savings" placeholder="3.500.000">
+          </div>
+          <div class="field-error" id="err-savings">Masukkan angka tabungan yang valid (boleh 0).</div>
+        </div>
+
+        <div style="margin-top:auto; padding-top:8px;">
+          <button class="btn btn-primary" onclick="submitFinanceBasics()">Lanjut →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02d ONBOARDING: PENSIUN -->
+    <div class="screen" id="screen-onboarding-pension">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('onboarding-finance')">← Kembali</button>
+        <span class="eyebrow">ONBOARDING</span>
+      </div>
+      <div class="screen-body" style="display:flex; flex-direction:column;">
+        <div class="step-label">Langkah 4 dari 4</div>
+        <div class="step-indicator">
+          <div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot done"></div><div class="step-dot current"></div>
+        </div>
+        <h2 style="font-size:19px; font-weight:800; margin:0 0 4px;">Rencana pensiun</h2>
+        <div style="font-size:12.5px; color:var(--sub); margin-bottom:18px;">Ini akan dipakai untuk menghitung pension gap dan simulasi jangka panjang.</div>
+
+        <div class="slider-block">
+          <div class="slider-top"><span>Usia target pensiun</span><span class="val" id="lbl-onb-retire">60 thn</span></div>
+          <input type="range" id="in-retire" min="45" max="70" step="1" value="60" oninput="document.getElementById('lbl-onb-retire').textContent = this.value + ' thn'">
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Estimasi kebutuhan dana pensiun</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-pension-target" placeholder="2.300.000.000">
+          </div>
+          <div class="field-hint">Tidak yakin? Kami isi perkiraan wajar berdasarkan gaya hidupmu saat ini.</div>
+          <div class="field-error" id="err-pension-target">Masukkan angka target pensiun yang valid.</div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Dana pensiun yang sudah terkumpul</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" inputmode="numeric" class="text-input" id="in-pension-current" placeholder="1.820.000.000">
+          </div>
+          <div class="field-error" id="err-pension-current">Masukkan angka dana terkumpul yang valid (boleh 0).</div>
+        </div>
+
+        <div style="margin-top:auto; padding-top:8px;">
+          <button class="btn btn-primary" onclick="submitPensionBasics()">Selesai — Buat Profil Saya →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CELEBRATION / FIRST-RUN SCREEN (fixes P2#11: no orientation after onboarding) -->
+    <div class="screen" id="screen-celebration">
+      <div class="screen-body center" style="flex:1;">
+        <div style="font-size:48px; margin-bottom:16px;">🎉</div>
+        <h2 style="font-size:20px; font-weight:800; margin-bottom:8px;">Profilmu Siap, <span id="celebration-name">!</span></h2>
+        <div style="font-size:13px; color:var(--sub); line-height:1.6; margin-bottom:28px; max-width:280px;">
+          Dashboard-mu sudah dipersonalisasi berdasarkan data yang kamu masukkan. Ini yang bisa kamu lakukan:
+        </div>
+        <div style="width:100%; display:flex; flex-direction:column; gap:10px; margin-bottom:28px;">
+          <div class="card" style="text-align:left; display:flex; gap:10px; align-items:center;">
+            <span style="font-size:20px;">📊</span>
+            <div style="font-size:12.5px; color:var(--sub);"><strong style="color:var(--ink);">Health Score</strong> — tap kartu skor di dashboard untuk lihat rincian & rekomendasi</div>
+          </div>
+          <div class="card" style="text-align:left; display:flex; gap:10px; align-items:center;">
+            <span style="font-size:20px;">📈</span>
+            <div style="font-size:12.5px; color:var(--sub);"><strong style="color:var(--ink);">Simulasi</strong> — lihat proyeksi 30 tahun & ubah parameternya</div>
+          </div>
+          <div class="card" style="text-align:left; display:flex; gap:10px; align-items:center;">
+            <span style="font-size:20px;">🧑‍💼</span>
+            <div style="font-size:12.5px; color:var(--sub);"><strong style="color:var(--ink);">Sahabat FInSight</strong> — tanya apa saja soal kondisi keuanganmu</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="goTo('dashboard')">Jelajahi Dashboard →</button>
+      </div>
+    </div>
+
+    <!-- RISK PROFILE QUIZ (overlay, accessible from onboarding or settings) -->
+    <div class="screen" id="screen-risk-quiz">
+      <div class="screen-header">
+        <button class="back-btn" onclick="closeRiskQuiz()">← Batal</button>
+        <span class="eyebrow">TES RISK PROFILE</span>
+      </div>
+      <div class="screen-body" style="display:flex; flex-direction:column;">
+        <div style="font-size:11px; font-weight:700; color:var(--blue-dark); margin-bottom:6px;" id="quiz-progress-label">Pertanyaan 1 dari 5</div>
+        <div class="progress-track" style="margin-bottom:20px;"><div class="progress-fill" id="quiz-progress-bar" style="width:20%;"></div></div>
+
+        <h2 style="font-size:17px; font-weight:800; margin:0 0 18px; line-height:1.4;" id="quiz-question-text">—</h2>
+        <div id="quiz-options-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <div style="margin-top:auto; padding-top:16px;">
+          <button class="btn btn-ghost" id="quiz-back-btn" onclick="quizGoBack()" style="margin-bottom:10px; display:none;">← Pertanyaan sebelumnya</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RISK PROFILE RESULT -->
+    <div class="screen" id="screen-risk-result">
+      <div class="screen-header"><span class="eyebrow">HASIL TES</span></div>
+      <div class="screen-body center" style="flex:1;">
+        <div style="font-size:13px; color:var(--sub); margin-bottom:8px;">Profil risiko investasimu:</div>
+        <div style="font-size:30px; font-weight:800; margin-bottom:10px;" id="quiz-result-title">—</div>
+        <div style="font-size:13px; color:var(--sub); line-height:1.6; margin-bottom:24px;" id="quiz-result-desc">—</div>
+        <div class="card" style="width:100%; text-align:left; margin-bottom:24px;">
+          <div class="card-label">Skor Toleransi Risiko</div>
+          <div class="card-value blue-t" id="quiz-result-score">—</div>
+          <div class="progress-track" style="margin-top:10px;"><div class="progress-fill" id="quiz-result-bar" style="width:0%;"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="applyQuizResult()">Gunakan Hasil Ini →</button>
+          <button class="btn btn-ghost" onclick="openRiskQuiz(quizReturnScreen)">Ulangi Tes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEALTH SCORE DETAIL -->
+    <div class="screen" id="screen-health-detail">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('dashboard')">← Kembali</button>
+        <span class="eyebrow">RINCIAN SKOR</span>
+      </div>
+      <div class="screen-body">
+        <div style="text-align:center; margin-bottom:20px;">
+          <div class="health-score-value" id="detail-score-big" style="font-size:44px;">—</div>
+          <div style="font-size:12px; color:var(--faint);">dari 100 poin</div>
+        </div>
+        <div id="health-breakdown-list"></div>
+      </div>
+      <div class="bottom-nav" id="nav-health-detail"></div>
+    </div>
+
+    <div class="screen" id="screen-dashboard">
+      <div class="screen-header">
+        <span class="eyebrow">03 / DASHBOARD</span>
+        <button class="notif-btn" onclick="openNotifPanel()" aria-label="Buka notifikasi">🔔<span class="notif-badge" id="notif-dot" style="display:none;" aria-hidden="true"></span></button>
+      </div>
+      <div class="screen-body">
+        <div class="topbar">
+          <div>
+            <div class="greet-sm" id="dash-greeting">Selamat datang,</div>
+            <div class="greet-name" id="dash-name">—</div>
+          </div>
+          <div class="topbar-actions">
+            <span class="avatar" id="dash-avatar">—</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="goTo('health-detail')" style="cursor:pointer;">
+          <div class="card-label">Financial Health Score <span style="color:var(--blue-dark);">→ Detail</span></div>
+          <div style="display:flex; align-items:baseline; gap:8px;">
+            <span class="health-score-value" id="dash-health-score">—</span>
+            <span style="font-size:13px; color:var(--faint);">/ 100</span>
+            <span style="font-size:11px; color:var(--faint); margin-left:auto;" id="dash-target-year">—</span>
+          </div>
+          <div class="card-sub" id="dash-health-note" style="font-weight:600;">—</div>
+        </div>
+
+        <div class="stat-row" style="margin-top:10px;">
+          <div class="card"><div class="card-label">Net Worth</div><div class="card-value green" id="dash-networth">—</div><div class="card-sub">Aset dikurangi liabilitas</div></div>
+          <div class="card"><div class="card-label">Cashflow</div><div class="card-value" id="dash-cashflow">—</div><div class="card-sub" id="dash-cashflow-note">—</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="card"><div class="card-label">Pension Gap</div><div class="card-value amber" id="dash-pensiongap">—</div><div class="card-sub" id="dash-pensiongap-note">—</div></div>
+          <div class="card"><div class="card-label">Risk Score</div><div class="card-value blue-t" id="dash-risk">—</div><div class="card-sub" id="dash-risk-sub">—</div></div>
+        </div>
+
+        <div class="card insight-card" id="dash-insight-card">
+          <div class="insight-flex">
+            <span style="font-size:16px;">☆</span>
+            <div style="flex:1;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                <div class="insight-title">AI Insight</div>
+                <span style="font-size:10px; color:var(--faint);" id="insight-counter">1/1</span>
+              </div>
+              <div class="insight-text" id="dash-insight">—</div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button onclick="cycleInsight(-1)" style="flex:1; background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--sub); font-size:11px; padding:6px; border-radius:8px; cursor:pointer; font-family:inherit;">← Sebelumnya</button>
+                <button onclick="cycleInsight(1)" style="flex:1; background:rgba(255,255,255,0.05); border:1px solid var(--line); color:var(--sub); font-size:11px; padding:6px; border-radius:8px; cursor:pointer; font-family:inherit;">Berikutnya →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Action Cards Untukmu</div>
+        <div id="dash-action-list"></div>
+      </div>
+      <div class="bottom-nav" id="nav-dashboard"></div>
+    </div>
+
+    <!-- ACTION CARD DETAIL -->
+    <div class="screen" id="screen-action-detail">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('dashboard')">← Kembali</button>
+        <span class="eyebrow">DETAIL AKSI</span>
+      </div>
+      <div class="screen-body">
+        <div style="font-size:32px; margin-bottom:10px;" id="action-detail-icon">—</div>
+        <div style="font-size:18px; font-weight:800; margin-bottom:6px;" id="action-detail-title">—</div>
+        <div style="font-size:13px; color:var(--sub); margin-bottom:20px; line-height:1.6;" id="action-detail-sub">—</div>
+
+        <div class="section-label">Kenapa Ini Penting</div>
+        <div class="card"><div style="font-size:12.5px; color:var(--sub); line-height:1.6;" id="action-detail-why">—</div></div>
+
+        <div class="section-label">Langkah yang Bisa Kamu Ambil</div>
+        <div id="action-detail-steps"></div>
+      </div>
+      <div class="bottom-nav" id="nav-action-detail"></div>
+    </div>
+
+    <!-- 04 LIFEPATH SIMULATOR -->
+    <div class="screen" id="screen-lifepath">
+      <div class="screen-header"><span class="eyebrow">04 / LIFEPATH SIMULATOR</span></div>
+      <div class="screen-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div style="font-size:16px; font-weight:800;">LifePath Simulator</div>
+          <span style="font-size:10px; font-weight:700; color:var(--blue-dark);" id="iter-label" title="Simulasi menjalankan 500 skenario acak untuk tiap kondisi ekonomi">1.000+ skenario masa depan</span>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab-btn" id="tab-optimistic" onclick="setScenario('optimistic')">Optimis</button>
+          <button class="tab-btn" id="tab-base" onclick="setScenario('base')">Basis</button>
+          <button class="tab-btn" id="tab-crisis" onclick="setScenario('crisis')">Krisis</button>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Proyeksi Net Worth — 30 Tahun</div>
+          <div style="position:relative;">
+            <canvas id="lifepath-canvas" width="300" height="150" style="width:100%; height:150px; touch-action:pan-y;"></canvas>
+            <div id="chart-tooltip" style="position:absolute; display:none; background:#0f1c3d; border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:11px; pointer-events:none; white-space:nowrap; z-index:5; box-shadow:0 4px 12px rgba(0,0,0,.4);"></div>
+            <div id="chart-loading" style="position:absolute; inset:0; background:rgba(10,22,51,0.85); display:none; align-items:center; justify-content:center; font-size:12px; color:var(--sub); border-radius:8px;">⏳ Menghitung proyeksi...</div>
+          </div>
+          <div class="field-hint" style="margin-top:6px; text-align:center;">Ketuk atau geser di grafik untuk melihat nilai per tahun</div>
+          <div class="chart-axis"><span id="axis-start">—</span><span id="axis-mid">—</span><span id="axis-end">—</span></div>
+          <div class="chart-legend">
+            <span class="green">● Optimis</span>
+            <span class="blue-t">● Basis</span>
+            <span class="red">● Krisis</span>
+          </div>
+        </div>
+
+        <div class="stat-row" style="margin-top:10px;">
+          <div class="card"><div class="card-label">Optimis</div><div class="card-value green" id="final-optimistic">—</div></div>
+          <div class="card"><div class="card-label">Basis</div><div class="card-value blue-t" id="final-base">—</div></div>
+          <div class="card"><div class="card-label">Krisis</div><div class="card-value red" id="final-crisis">—</div></div>
+        </div>
+
+        <div class="section-label">Parameter Simulasi</div>
+        <div class="slider-block">
+          <div class="slider-top"><span>Tabungan bulanan</span><span class="val" id="lbl-savings">—</span></div>
+          <input type="range" id="sl-savings" min="0" max="30000000" step="100000" value="3500000" oninput="onParamChange()">
+          <div class="field-hint" id="savings-slider-hint"></div>
+        </div>
+        <div class="slider-block">
+          <div class="slider-top"><span>Return investasi (%/thn)</span><span class="val" id="lbl-return">—</span></div>
+          <input type="range" id="sl-return" min="1" max="20" step="0.5" value="8" oninput="onParamChange()">
+          <div class="field-hint" id="return-slider-hint" style="display:none;"></div>
+        </div>
+        <div class="slider-block" style="margin-bottom:4px;">
+          <div class="slider-top"><span>Usia pensiun</span><span class="val" id="lbl-retire">—</span></div>
+          <input type="range" id="sl-retire" min="45" max="70" step="1" value="60" oninput="onParamChange()">
+        </div>
+      </div>
+      <div class="bottom-nav" id="nav-lifepath"></div>
+    </div>
+
+    <!-- 05 BEHAVIORAL FINANCE -->
+    <div class="screen" id="screen-behavioral">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('rencana')">← Kembali</button>
+        <span class="eyebrow">BEHAVIORAL FINANCE</span>
+      </div>
+      <div class="screen-body">
+        <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Profil Perilaku</div>
+        <div style="font-size:11.5px; color:var(--faint); margin-bottom:14px;">Dihitung dari pola data keuanganmu (bukan kuis psikologis sungguhan — lihat metodologi di bawah).</div>
+        <div class="gauge-wrap">
+          <div class="gauge" id="bias-gauge">
+            <div class="gauge-inner">
+              <div class="gauge-score amber" id="bias-score-value">—</div>
+              <div class="gauge-caption">Bias Score</div>
+            </div>
+          </div>
+        </div>
+        <div class="card insight-card warn" id="bias-alert-card">
+          <div class="insight-flex">
+            <span style="font-size:16px;">⚠</span>
+            <div>
+              <div class="insight-title">Behavioral Alert</div>
+              <div class="insight-text" id="bias-alert-text">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">Skenario Spesifik per Bias</div>
+        <div id="bias-scenario-list"></div>
+
+        <div class="section-label">Bias yang Terindikasi</div>
+        <div class="bias-row"><span class="bias-name">FOMO / Investasi Impulsif</span><span class="bias-level" id="bias-fomo">—</span></div>
+        <div class="bias-row"><span class="bias-name">Loss Aversion (menahan aset)</span><span class="bias-level" id="bias-loss">—</span></div>
+        <div class="bias-row"><span class="bias-name">Overconfidence (target berlebih)</span><span class="bias-level" id="bias-overconf">—</span></div>
+        <div class="bias-row"><span class="bias-name">Present Bias (kurang menabung)</span><span class="bias-level" id="bias-present">—</span></div>
+
+        <div class="section-label">Behavioral Coaching</div>
+        <div id="bias-coaching-list"></div>
+
+        <div class="section-label">Metodologi</div>
+        <div class="card">
+          <div style="font-size:11.5px; color:var(--sub); line-height:1.6;">
+            Skor ini adalah <strong>proksi berbasis aturan</strong> dari data yang kamu masukkan (rasio tabungan, rasio utang, gap pensiun, dan konsistensi cashflow) — bukan hasil kuis psikologis atau analisis transaksi ML sungguhan. Produk final akan menambahkan mini-kuis perilaku untuk akurasi lebih tinggi.
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav" id="nav-behavioral"></div>
+    </div>
+
+    <!-- 06 PENSION GAP -->
+    <div class="screen" id="screen-pension">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goTo('rencana')">← Kembali</button>
+        <span class="eyebrow">PENSION GAP</span>
+      </div>
+      <div class="screen-body">
+        <div style="font-size:16px; font-weight:800; margin-bottom:4px;">Analisis Kesiapan Pensiun</div>
+        <div style="font-size:12.5px; color:var(--sub); margin-bottom:18px;">Usia target: <span id="pension-age">—</span></div>
+
+        <div class="stat-row">
+          <div class="card"><div class="card-label">Dana Terkumpul</div><div class="card-value blue-t" id="pension-current">—</div></div>
+          <div class="card"><div class="card-label">Kebutuhan</div><div class="card-value" id="pension-target">—</div></div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-label">Gap</div>
+          <div class="card-value" id="pension-gap">—</div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:6px;">
+            <span id="pension-progress-label">—</span>
+            <span id="pension-gap-label">—</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="pension-progress-bar" style="width:0%;"></div></div>
+        </div>
+
+        <div class="card"><div style="font-size:12.5px; font-weight:600;">Net worth <span id="pension-networth">—</span> · Usia <span id="pension-userage">—</span></div></div>
+        <div class="card"><div style="font-size:12.5px; font-weight:600;">Tabungan pensiun saat ini <span id="pension-savings-rate">—</span>/bln</div></div>
+        <div class="card" id="pension-status-card">
+          <div style="font-size:12.5px;" id="pension-status-text">—</div>
+        </div>
+      </div>
+      <div class="bottom-nav" id="nav-pension"></div>
+    </div>
+
+    <!-- RENCANA HUB (fixes navigation gap: Behavioral & Pension Gap now reachable) -->
+    <div class="screen" id="screen-rencana">
+      <div class="screen-header"><span class="eyebrow">RENCANA KEUANGAN</span></div>
+      <div class="screen-body">
+        <div style="font-size:16px; font-weight:800; margin-bottom:4px;">Rencana &amp; Analisis Mendalam</div>
+        <div style="font-size:12px; color:var(--sub); margin-bottom:18px;">Semua alat perencanaan dan analisis perilakumu ada di sini.</div>
+
+        <div class="card action-card" onclick="goTo('pension')">
+          <span class="action-icon">🏖</span>
+          <div style="flex:1;">
+            <div class="action-title">Pension Gap</div>
+            <div class="action-sub" id="rencana-pension-preview">Lihat kesiapan dana pensiunmu</div>
+          </div>
+          <span style="color:var(--faint); font-size:14px;">›</span>
+        </div>
+        <div class="card action-card" onclick="goTo('behavioral')">
+          <span class="action-icon">🧠</span>
+          <div style="flex:1;">
+            <div class="action-title">Behavioral Finance</div>
+            <div class="action-sub" id="rencana-behavioral-preview">Cek indikasi bias keuanganmu</div>
+          </div>
+          <span style="color:var(--faint); font-size:14px;">›</span>
+        </div>
+
+        <div class="section-label">Progress Tujuan Finansial</div>
+        <div id="rencana-goals-list"></div>
+      </div>
+      <div class="bottom-nav" id="nav-rencana"></div>
+    </div>
+
+    <!-- 07 DIGITAL TWIN -->
+    <div class="screen" id="screen-twin">
+      <div class="screen-header"><span class="eyebrow">07 / DIGITAL TWIN</span></div>
+      <div class="screen-body">
+        <div style="font-size:16px; font-weight:800; margin-bottom:2px;">Digital Financial Twin</div>
+        <div style="font-size:11.5px; color:var(--faint); margin-bottom:14px;">Versi virtual keuanganmu yang terus diperbarui dari data yang kamu masukkan.</div>
+        <div class="card">
+          <div class="twin-avatar-row">
+            <div class="twin-avatar">👤</div>
+            <div>
+              <div class="twin-name" id="twin-name">—</div>
+              <div class="twin-updated" id="twin-updated">Model diperbarui: baru saja</div>
+            </div>
+          </div>
+          <div class="tag-row" id="twin-tags"></div>
+        </div>
+
+        <div class="stat-row" style="margin-top:10px;">
+          <div class="card"><div class="card-label">Total Aset</div><div class="card-value green" id="twin-assets">—</div></div>
+          <div class="card"><div class="card-label">Total Liabilitas</div><div class="card-value red" id="twin-liab">—</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="card"><div class="card-label">Debt Ratio</div><div class="card-value" id="twin-ratio">—</div><div class="card-sub" id="twin-ratio-note">—</div></div>
+          <div class="card"><div class="card-label">Survival Days</div><div class="card-value" id="twin-survival">—</div><div class="card-sub">Tanpa penghasilan</div></div>
+        </div>
+
+        <div class="section-label">Stress Test — Skenario Krisis</div>
+        <div class="impact-row"><span class="impact-label">BI Rate +200bps</span><span class="impact-value red" id="twin-stress-rate">—</span></div>
+        <div class="impact-row"><span class="impact-label">Inflasi +4% (kumulatif)</span><span class="impact-value amber">Daya beli -18%</span></div>
+        <div class="impact-row"><span class="impact-label">Kehilangan penghasilan 6 bulan</span><span class="impact-value" id="twin-stress-job">—</span></div>
+      </div>
+      <div class="bottom-nav" id="nav-twin"></div>
+    </div>
+
+    <!-- 08 MACRO INTELLIGENCE -->
+    <div class="screen" id="screen-macro">
+      <div class="screen-header"><span class="eyebrow">08 / MACRO INTELLIGENCE</span></div>
+      <div class="screen-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="font-size:16px; font-weight:800;">Macro Intelligence</div>
+          <span style="font-size:10px; font-weight:700; color:var(--green);">● Simulasi</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="font-size:10.5px; color:var(--faint);" id="macro-updated">Diperbarui baru saja</span>
+          <button onclick="refreshMacroData()" style="background:var(--blue-bg); border:1px solid var(--line); color:var(--blue-dark); font-size:11px; font-weight:700; padding:6px 12px; border-radius:20px; cursor:pointer; font-family:inherit;">↻ Refresh</button>
+        </div>
+
+        <div class="macro-grid">
+          <div class="card macro-card"><div class="icon">🏦</div><div class="card-label">BI Rate</div><div class="card-value" style="font-size:19px;" id="macro-bi-rate">—</div><div id="macro-bi-change">—</div></div>
+          <div class="card macro-card"><div class="icon">📊</div><div class="card-label">Inflasi YoY</div><div class="card-value" style="font-size:19px;" id="macro-inflation">—</div><div id="macro-inflation-change">—</div></div>
+          <div class="card macro-card"><div class="icon">💱</div><div class="card-label">USD/IDR</div><div class="card-value" style="font-size:19px;" id="macro-usdidr">—</div><div id="macro-usdidr-change">—</div></div>
+          <div class="card macro-card"><div class="icon">🛢️</div><div class="card-label">Crude Oil</div><div class="card-value" style="font-size:19px;" id="macro-oil">—</div><div id="macro-oil-change">—</div></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:13px; font-weight:700;">Global Risk Index</span>
+            <span style="font-size:11px; font-weight:700; color:var(--amber);" id="macro-risk-label">—</span>
+          </div>
+          <div class="risk-bar" id="macro-risk-bar">
+            <div class="risk-seg">Rendah</div>
+            <div class="risk-seg">Sedang</div>
+            <div class="risk-seg">Tinggi</div>
+            <div class="risk-seg">Ekstrem</div>
+          </div>
+        </div>
+
+        <div class="section-label">Dampak pada Keuanganmu</div>
+        <div class="impact-row"><span class="impact-label">Kenaikan BI rate berdampak pada cicilan</span><span class="impact-value red" id="macro-impact-kpr">—</span></div>
+        <div class="impact-row"><span class="impact-label">Inflasi menurunkan nilai tabungan riil kamu</span><span class="impact-value red">-2,8%</span></div>
+        <div class="impact-row"><span class="impact-label">Pelemahan IDR tingkatkan biaya impor barang</span><span class="impact-value amber">Monitor</span></div>
+        <div class="impact-row"><span class="impact-label">Saham energi dalam portofoliomu naik</span><span class="impact-value green">+4,2%</span></div>
+      </div>
+      <div class="bottom-nav" id="nav-macro"></div>
+    </div>
+
+    <!-- 09 PROFIL / PENGATURAN -->
+    <div class="screen" id="screen-settings">
+      <div class="screen-header"><span class="eyebrow">09 / PROFIL</span></div>
+      <div class="screen-body" id="settings-view-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div style="font-size:16px; font-weight:800;">Profil &amp; Data Saya</div>
+          <button onclick="openEditProfile()" style="background:var(--blue-bg); border:1px solid var(--line); color:var(--blue-dark); font-size:11px; font-weight:700; padding:6px 12px; border-radius:20px; cursor:pointer; font-family:inherit;">✎ Edit</button>
+        </div>
+        <div class="card">
+          <div class="card-label">Nama</div>
+          <div class="card-value" style="font-size:16px;" id="settings-name">—</div>
+        </div>
+        <div class="stat-row" style="margin-top:10px;">
+          <div class="card"><div class="card-label">Usia</div><div class="card-value" style="font-size:16px;" id="settings-age">—</div></div>
+          <div class="card"><div class="card-label">Kota</div><div class="card-value" style="font-size:16px;" id="settings-city">—</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="card"><div class="card-label">Total Aset</div><div class="card-value green" style="font-size:16px;" id="settings-assets">—</div></div>
+          <div class="card"><div class="card-label">Total Liabilitas</div><div class="card-value red" style="font-size:16px;" id="settings-liabilities">—</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="card"><div class="card-label">Cashflow/bln</div><div class="card-value" style="font-size:16px;" id="settings-cashflow">—</div></div>
+          <div class="card"><div class="card-label">Tabungan/bln</div><div class="card-value" style="font-size:16px;" id="settings-savings">—</div></div>
+        </div>
+
+        <div class="section-label">Riwayat Net Worth</div>
+        <div class="card">
+          <canvas id="networth-history-canvas" width="300" height="100" style="width:100%; height:100px;"></canvas>
+          <div class="chart-axis"><span id="history-axis-start">—</span><span id="history-axis-end">—</span></div>
+          <div class="field-hint" style="margin-top:8px;" id="history-empty-note"></div>
+        </div>
+
+        <div class="section-label">Data Tersimpan Di</div>
+        <div class="card">
+          <div style="font-size:12.5px; color:var(--sub); line-height:1.6;" id="storage-mode">Memeriksa media penyimpanan...</div>
+        </div>
+        <div class="section-label">Tindakan</div>
+        <button class="btn btn-danger-ghost" onclick="confirmResetProfile()">Hapus data &amp; mulai ulang onboarding</button>
+      </div>
+
+      <!-- EDIT PROFILE FORM (overlay within settings screen) -->
+      <div class="screen-body" id="settings-edit-body" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div style="font-size:16px; font-weight:800;">Edit Data Keuangan</div>
+          <button onclick="closeEditProfile()" style="background:none; border:none; color:var(--sub); font-size:13px; font-weight:600; cursor:pointer; font-family:inherit;">Batal</button>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Nama lengkap</label>
+          <input type="text" class="text-input" id="edit-name" maxlength="60">
+        </div>
+        <div class="field-block">
+          <label class="field-label">Usia</label>
+          <input type="number" class="text-input" id="edit-age" min="17" max="80">
+          <div class="field-error" id="edit-err-age">Usia harus antara 17–80 tahun.</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Kota domisili</label>
+          <input type="text" class="text-input" id="edit-city" maxlength="40">
+        </div>
+        <div class="field-block">
+          <label class="field-label">Profil risiko investasi</label>
+          <select class="select-input" id="edit-risk">
+            <option value="Konservatif">Konservatif</option>
+            <option value="Moderat">Moderat</option>
+            <option value="Agresif">Agresif</option>
+          </select>
+          <div class="field-hint"><a href="#" onclick="openRiskQuiz('settings'); return false;" style="color:var(--blue-dark); font-weight:600;">Ikuti tes risk profile ulang (5 pertanyaan) →</a></div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Total aset</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-assets"></div>
+          <div class="field-error" id="edit-err-assets">Masukkan angka aset yang valid (boleh 0).</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Total liabilitas</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-liabilities"></div>
+          <div class="field-error" id="edit-err-liabilities">Masukkan angka liabilitas yang valid (boleh 0).</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Arus kas bersih per bulan</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-cashflow"></div>
+          <div class="field-error" id="edit-err-cashflow">Masukkan angka arus kas yang valid.</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Tabungan rutin per bulan</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-savings"></div>
+          <div class="field-error" id="edit-err-savings">Masukkan angka tabungan yang valid (boleh 0).</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Kebutuhan dana pensiun</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-pension-target"></div>
+          <div class="field-error" id="edit-err-pension-target">Masukkan angka target pensiun yang valid.</div>
+        </div>
+        <div class="field-block">
+          <label class="field-label">Dana pensiun terkumpul</label>
+          <div class="input-prefix-wrap"><span class="input-prefix">Rp</span><input type="text" inputmode="numeric" class="text-input" id="edit-pension-current"></div>
+          <div class="field-error" id="edit-err-pension-current">Masukkan angka dana terkumpul yang valid (boleh 0).</div>
+        </div>
+
+        <button class="btn btn-primary" onclick="saveEditProfile()">Simpan Perubahan</button>
+      </div>
+
+      <div class="bottom-nav" id="nav-settings"></div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">✓</span>
+      <span class="toast-text" id="toast-text">Tersimpan</span>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL (replaces window.confirm, fixes P2#15) -->
+    <div class="confirm-modal-overlay" id="confirm-modal-overlay">
+      <div class="confirm-modal-card">
+        <div class="confirm-modal-title" id="confirm-modal-title">—</div>
+        <div class="confirm-modal-body" id="confirm-modal-body">—</div>
+        <div class="confirm-modal-actions">
+          <button class="btn" id="confirm-modal-confirm-btn" onclick="runConfirmModalCallback()" style="background:var(--red); color:#fff;">Ya, Lanjutkan</button>
+          <button class="btn btn-ghost" onclick="closeConfirmModal()">Batalkan</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="jumpnav" id="jumpnav"></div>
+  <div class="disclaimer">
+    Prototipe hackathon. Perhitungan simulasi Monte Carlo (metode yang menguji ribuan kemungkinan kondisi ekonomi untuk memperkirakan hasil paling mungkin), pension gap, dan debt ratio dijalankan nyata di perangkat Anda dari data yang Anda masukkan.<br/>
+    Data BI Rate, inflasi, nilai tukar, dan skor perilaku bersifat simulasi (dummy) — belum terhubung ke sumber data resmi.
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   FInSight — production-shaped prototype
+   Real: user-entered profile, Monte Carlo engine, derived financial
+         metrics (pension gap, debt ratio, net worth, health score),
+         dynamic alerts based on actual thresholds, input validation,
+         persistence via window.storage / localStorage fallback.
+   Simulated (dummy, clearly disclosed): macro market data, behavioral
+         bias scores (would need real transaction ML in production).
+===================================================================== */
+
+const STORAGE_KEY = "finsight_profile_v2";
+const ONBOARD_DRAFT_KEY = "finsight_onboard_draft_v2";
+
+let profile = null; // null until onboarding completes or loaded from storage
+let onboardDraft = { goals: [] };
+let currentScenario = "optimistic";
+let mcResults = null;
+let notifications = [];
+let hasUnreadNotif = false;
+
+const GOALS = [
+  { key: "property", icon: "🏠", title: "Beli rumah & properti", sub: "KPR, down payment, cicilan" },
+  { key: "retire", icon: "🌴", title: "Pensiun dini & bebas finansial", sub: "FIRE strategy, dana pensiun" },
+  { key: "invest", icon: "📈", title: "Investasi & kembangkan aset", sub: "Portofolio, saham, reksa dana" },
+  { key: "family", icon: "👨‍👩‍👧", title: "Proteksi keluarga", sub: "Dana darurat, asuransi jiwa" }
+];
+
+const NAV_ITEMS = [
+  { key: "dashboard", label: "Home", icon: "🏠" },
+  { key: "lifepath", label: "Simulasi", icon: "📈" },
+  { key: "rencana", label: "Rencana", icon: "🗂️" },
+  { key: "twin", label: "Twin", icon: "🧬" },
+  { key: "macro", label: "Makro", icon: "🌐" },
+  { key: "settings", label: "Profil", icon: "⚙️" }
+];
+
+const JUMP_ITEMS = [
+  ["splash","Splash"],["onboarding-goals","Onboarding"],["dashboard","Dashboard"],
+  ["lifepath","LifePath"],["behavioral","Behavioral"],["pension","Pension Gap"],
+  ["twin","Digital Twin"],["macro","Macro"],["settings","Profil"]
+];
+
+// ---------- Formatting ----------
+function fmtRp(n, compact=true){
+  if(n === null || n === undefined || isNaN(n)) return "—";
+  const abs = Math.abs(n);
+  let out;
+  if(compact && abs >= 1000000000) out = (n/1000000000).toFixed(2) + "M";
+  else if(compact && abs >= 1000000) out = (n/1000000).toFixed(1) + "Jt";
+  else out = Math.round(n).toLocaleString("id-ID");
+  return "Rp " + out;
+}
+function fmtRpFull(n){ return "Rp " + Math.round(n || 0).toLocaleString("id-ID"); }
+function parseRupiah(str){
+  if(typeof str !== "string") return NaN;
+  const cleaned = str.replace(/[^\d]/g, "");
+  if(cleaned === "") return NaN;
+  return Number(cleaned);
+}
+function formatNumberInput(el){
+  const raw = parseRupiah(el.value);
+  if(!isNaN(raw)) el.value = raw.toLocaleString("id-ID");
+}
+
+// ---------- PRNG + Monte Carlo (real math) ----------
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function gaussian(rand){
+  let u=0,v=0;
+  while(u===0) u = rand();
+  while(v===0) v = rand();
+  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+function runMonteCarlo({startingNetWorth, monthlySavings, annualReturnPct, years=30, iterations=500, volatilityPct=12, scenario="base", seed=42}){
+  const rand = mulberry32(seed);
+  const months = years*12;
+  const monthlyDrift = (scenario==="optimistic" ? annualReturnPct+3 : scenario==="crisis" ? annualReturnPct-8 : annualReturnPct) / 100 / 12;
+  const monthlyVol = (volatilityPct/100) / Math.sqrt(12);
+  const yearlySnapshots = Array.from({length: years+1}, () => []);
+
+  for(let it=0; it<iterations; it++){
+    let value = Math.max(startingNetWorth, 0);
+    yearlySnapshots[0].push(value);
+    for(let m=1; m<=months; m++){
+      const shock = gaussian(rand) * monthlyVol;
+      const crisisJolt = (scenario==="crisis" && m%47===0) ? -0.15 : 0;
+      value = value * (1 + monthlyDrift + shock + crisisJolt) + monthlySavings;
+      value = Math.max(value, 0);
+      if(m % 12 === 0) yearlySnapshots[m/12].push(value);
+    }
+  }
+  const percentile = (arr,p) => {
+    const sorted = [...arr].sort((a,b)=>a-b);
+    return sorted[Math.floor((p/100)*(sorted.length-1))];
+  };
+  const median = yearlySnapshots.map(yr => percentile(yr,50));
+  return { median };
+}
+function recomputeSimulation(){
+  const base = {
+    startingNetWorth: profile.netWorth,
+    monthlySavings: profile.monthlySavings,
+    annualReturnPct: profile.annualReturn,
+    years: 30,
+    iterations: 500
+  };
+  mcResults = {
+    optimistic: runMonteCarlo({...base, scenario:"optimistic", seed:1}),
+    base: runMonteCarlo({...base, scenario:"base", seed:2}),
+    crisis: runMonteCarlo({...base, scenario:"crisis", seed:3})
+  };
+}
+
+// ---------- Derived financial metrics (real formulas) ----------
+function computeHealthScoreDetail(){
+  const debtRatio = profile.assets > 0 ? profile.liabilities / profile.assets : 1;
+  const savingsRate = profile.cashflowMonthly > 0 ? profile.monthlySavings / Math.max(profile.cashflowMonthly, 1) : 0;
+  const pensionProgress = profile.pensionTarget > 0 ? Math.min(profile.pensionCurrent / profile.pensionTarget, 1) : 0;
+  const cashflowOk = profile.cashflowMonthly >= profile.monthlySavings;
+  const survivalDays = computeSurvivalDays();
+
+  const debtPoints = Math.round((1 - Math.min(debtRatio, 1)) * 35);
+  const savingsPoints = Math.round(Math.min(savingsRate, 0.5) * 2 * 25);
+  const pensionPoints = Math.round(pensionProgress * 30);
+  const cashflowPoints = Math.round((cashflowOk ? 1 : 0.4) * 10);
+
+  const components = [
+    {
+      key: "debt", title: "Rasio Utang", points: debtPoints, max: 35,
+      value: `${(debtRatio*100).toFixed(0)}% dari aset`,
+      good: debtRatio <= 0.4,
+      advice: debtRatio <= 0.4
+        ? "Rasio utangmu sehat, di bawah 40% dari total aset. Pertahankan dengan tidak menambah utang konsumtif baru."
+        : `Rasio utangmu ${(debtRatio*100).toFixed(0)}%, di atas batas sehat 40%. Langkah bertahap: (1) prioritaskan pelunasan utang berbunga tinggi dulu (kartu kredit, pinjaman online), (2) hindari menambah cicilan baru selama 6-12 bulan ke depan, (3) alokasikan minimal 10% cashflow bulanan untuk percepatan pelunasan pokok utang.`
+    },
+    {
+      key: "savings", title: "Tingkat Tabungan", points: savingsPoints, max: 25,
+      value: `${(savingsRate*100).toFixed(0)}% dari cashflow`,
+      good: savingsRate >= 0.2,
+      advice: savingsRate >= 0.2
+        ? "Kamu menabung lebih dari 20% cashflow bulanan — ini di atas rata-rata dan sangat baik untuk membangun kekayaan jangka panjang."
+        : `Kamu hanya menabung ${(savingsRate*100).toFixed(0)}% dari cashflow. Langkah bertahap: (1) terapkan aturan 'bayar diri sendiri dulu' — sisihkan tabungan di awal bulan sebelum pengeluaran lain, (2) mulai dari kenaikan bertahap 2-3% per bulan hingga mencapai 20%, (3) otomatiskan transfer ke rekening tabungan/investasi terpisah agar tidak tergoda memakainya.`
+    },
+    {
+      key: "pension", title: "Kesiapan Pensiun", points: pensionPoints, max: 30,
+      value: `${(pensionProgress*100).toFixed(0)}% dari target`,
+      good: pensionProgress >= 0.7,
+      advice: pensionProgress >= 0.7
+        ? "Proyeksi dana pensiunmu sudah mendekati atau melampaui target. Lanjutkan kontribusi rutin dan tinjau ulang setiap tahun."
+        : `Dana pensiunmu baru ${(pensionProgress*100).toFixed(0)}% dari target. Langkah bertahap: (1) lihat detail di menu Pension Gap untuk tahu berapa tambahan tabungan bulanan yang dibutuhkan, (2) pertimbangkan instrumen investasi dengan return lebih tinggi jika horizon waktu masih lebih dari 10 tahun, (3) evaluasi apakah usia pensiun target masih realistis.`
+    },
+    {
+      key: "cashflow", title: "Buffer Arus Kas", points: cashflowPoints, max: 10,
+      value: cashflowOk ? "Surplus" : "Defisit terhadap target tabungan",
+      good: cashflowOk,
+      advice: cashflowOk
+        ? "Arus kasmu mencukupi target tabungan bulanan tanpa tekanan. Kondisi ini sehat untuk keberlanjutan jangka panjang."
+        : `Target tabungan bulananmu (${fmtRpFull(profile.monthlySavings)}) melebihi cashflow bersihmu (${fmtRpFull(profile.cashflowMonthly)}). Langkah bertahap: (1) turunkan sementara target tabungan ke angka yang realistis dari cashflow saat ini, (2) cari cara menambah pemasukan atau memangkas pengeluaran tetap, (3) evaluasi ulang di menu Edit Profil setelah kondisi membaik.`
+    }
+  ];
+
+  const total = debtPoints + savingsPoints + pensionPoints + cashflowPoints;
+  return { total: Math.max(0, Math.min(100, total)), components, survivalDays };
+}
+function computeHealthScore(){
+  return computeHealthScoreDetail().total;
+}
+function updateHealthDetailScreen(){
+  const detail = computeHealthScoreDetail();
+  const scoreEl = document.getElementById("detail-score-big");
+  scoreEl.textContent = detail.total;
+  scoreEl.className = "health-score-value " + (detail.total >= 70 ? "green" : detail.total >= 45 ? "amber" : "red");
+
+  const list = document.getElementById("health-breakdown-list");
+  list.innerHTML = "";
+  detail.components.forEach(c => {
+    const pct = (c.points / c.max) * 100;
+    const el = document.createElement("div");
+    el.className = "card";
+    el.style.marginBottom = "12px";
+    el.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:13.5px; font-weight:700;">${c.title}</span>
+        <span style="font-size:13px; font-weight:800;" class="${c.good ? 'green' : 'amber'}">${c.points}/${c.max}</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:${pct}%; background:${c.good ? 'var(--green)' : 'var(--amber)'};"></div></div>
+      <div style="font-size:11px; color:var(--faint); margin-bottom:8px;">${c.value}</div>
+      <div style="font-size:12px; color:var(--sub); line-height:1.6;">${c.advice}</div>
+    `;
+    list.appendChild(el);
+  });
+}
+function computeDebtRatio(){
+  return profile.assets > 0 ? (profile.liabilities / profile.assets) * 100 : 100;
+}
+function computeSurvivalDays(){
+  const monthlyBurn = Math.max(profile.cashflowMonthly - profile.monthlySavings, profile.cashflowMonthly * 0.3, 1000000);
+  const liquidBuffer = Math.max(profile.assets - profile.liabilities, 0) * 0.15;
+  const days = (liquidBuffer / monthlyBurn) * 30;
+  return Math.max(0, Math.round(days));
+}
+
+// ---------- Alerts engine (rule-based on real profile data) ----------
+function buildAlerts(){
+  const alerts = [];
+  const debtRatio = computeDebtRatio();
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const pensionProgress = profile.pensionTarget > 0 ? (profile.pensionCurrent / profile.pensionTarget) * 100 : 0;
+  const kprImpact = Math.round((profile.liabilities * 0.0025) / 12 / 1000) * 1000;
+
+  if(debtRatio > 40){
+    alerts.push({
+      level: "danger",
+      title: "Rasio utang tinggi",
+      body: `Rasio liabilitas terhadap aset kamu ${debtRatio.toFixed(0)}%, di atas batas sehat 40%. Pertimbangkan percepatan pelunasan atau tambah aset produktif.`,
+      time: "Baru saja"
+    });
+  }
+  if(profile.liabilities > 0){
+    alerts.push({
+      level: "warn",
+      title: "Simulasi kenaikan BI Rate",
+      body: `BI rate naik 25bps (simulasi). Cicilan kamu berpotensi naik sekitar ${fmtRpFull(kprImpact)}/bulan.`,
+      time: "1 jam lalu"
+    });
+  }
+  if(gap > 0){
+    alerts.push({
+      level: "warn",
+      title: "Gap dana pensiun terdeteksi",
+      body: `Proyeksi dana pensiunmu ${pensionProgress.toFixed(0)}% dari target. Kekurangan sekitar ${fmtRp(gap)}. Lihat rekomendasi di halaman Pension Gap.`,
+      time: "Hari ini"
+    });
+  }
+  if(profile.monthlySavings <= 0){
+    alerts.push({
+      level: "danger",
+      title: "Belum ada alokasi tabungan",
+      body: "Kamu belum mengalokasikan tabungan bulanan. Mulai dari nominal kecil untuk membangun dana darurat.",
+      time: "Hari ini"
+    });
+  } else if(profile.cashflowMonthly > 0 && profile.monthlySavings / profile.cashflowMonthly >= 0.3){
+    alerts.push({
+      level: "good",
+      title: "Kebiasaan menabung baik",
+      body: `Kamu menabung ${((profile.monthlySavings/profile.cashflowMonthly)*100).toFixed(0)}% dari arus kas bulanan. Pertahankan konsistensi ini.`,
+      time: "Hari ini"
+    });
+  }
+  if(profile.cashflowMonthly < profile.monthlySavings){
+    alerts.push({
+      level: "danger",
+      title: "Target tabungan melebihi arus kas",
+      body: "Tabungan bulanan yang kamu targetkan lebih besar dari arus kas bersihmu. Sesuaikan agar realistis.",
+      time: "Hari ini"
+    });
+  }
+  return alerts;
+}
+
+// ---------- Behavioral bias proxy (derived from real financial data) ----------
+function computeBehavioralProfile(){
+  const savingsRate = profile.cashflowMonthly > 0 ? profile.monthlySavings / profile.cashflowMonthly : 0;
+  const debtRatio = computeDebtRatio() / 100;
+  const pensionProgress = profile.pensionTarget > 0 ? profile.pensionCurrent / profile.pensionTarget : 0;
+  const yearsToRetire = Math.max(profile.retirementAge - profile.age, 1);
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const requiredMonthlyForGap = gap > 0 ? gap / (yearsToRetire * 12) : 0;
+  const overreach = requiredMonthlyForGap > 0 ? Math.min(requiredMonthlyForGap / Math.max(profile.monthlySavings, 1), 3) : 0;
+
+  // FOMO / impulsive: proxy from high debt ratio + low savings rate (spends/leverages faster than saves)
+  const fomoScore = Math.round(Math.min(100, debtRatio * 60 + Math.max(0, (0.2 - savingsRate)) * 200));
+  // Loss aversion: proxy from very low liquidity buffer relative to assets (holding on / not rebalancing)
+  const survivalDays = computeSurvivalDays();
+  const lossAversionScore = Math.round(Math.min(100, Math.max(0, (60 - Math.min(survivalDays,60))/60 * 100)));
+  // Overconfidence: proxy from setting a pension target that wildly outpaces actual saving capacity
+  const overconfScore = Math.round(Math.min(100, overreach * 33));
+  // Present bias: proxy from low savings rate relative to cashflow (discounting the future)
+  const presentBiasScore = Math.round(Math.min(100, Math.max(0, (0.25 - savingsRate)) * 300));
+
+  const overall = Math.round((fomoScore*0.35 + lossAversionScore*0.2 + overconfScore*0.25 + presentBiasScore*0.2));
+
+  const levelOf = (v) => v >= 60 ? "Tinggi" : v >= 30 ? "Sedang" : "Rendah";
+  const colorOf = (v) => v >= 60 ? "red" : v >= 30 ? "amber" : "green";
+
+  return {
+    overall,
+    fomo: { score: fomoScore, level: levelOf(fomoScore), color: colorOf(fomoScore) },
+    lossAversion: { score: lossAversionScore, level: levelOf(lossAversionScore), color: colorOf(lossAversionScore) },
+    overconfidence: { score: overconfScore, level: levelOf(overconfScore), color: colorOf(overconfScore) },
+    presentBias: { score: presentBiasScore, level: levelOf(presentBiasScore), color: colorOf(presentBiasScore) },
+    savingsRate, debtRatio, overreach
+  };
+}
+function updateBehavioralScreen(){
+  const b = computeBehavioralProfile();
+  const gaugeColor = b.overall >= 60 ? "#f87171" : b.overall >= 30 ? "#fbbf24" : "#34d399";
+  const gaugeTrack = b.overall >= 60 ? "#3a1518" : b.overall >= 30 ? "#3a2c0a" : "#0d2b28";
+  document.getElementById("bias-gauge").style.background = `conic-gradient(${gaugeColor} ${b.overall*3.6}deg, ${gaugeTrack} ${b.overall*3.6}deg)`;
+  const scoreEl = document.getElementById("bias-score-value");
+  scoreEl.textContent = b.overall;
+  scoreEl.className = "gauge-score " + (b.overall >= 60 ? "red" : b.overall >= 30 ? "amber" : "green");
+
+  const iconOf = (level) => level === "Tinggi" ? "⚠ " : level === "Sedang" ? "● " : "✓ ";
+  document.getElementById("bias-fomo").textContent = iconOf(b.fomo.level) + b.fomo.level;
+  document.getElementById("bias-fomo").className = "bias-level " + b.fomo.color;
+  document.getElementById("bias-loss").textContent = iconOf(b.lossAversion.level) + b.lossAversion.level;
+  document.getElementById("bias-loss").className = "bias-level " + b.lossAversion.color;
+  document.getElementById("bias-overconf").textContent = iconOf(b.overconfidence.level) + b.overconfidence.level;
+  document.getElementById("bias-overconf").className = "bias-level " + b.overconfidence.color;
+  document.getElementById("bias-present").textContent = iconOf(b.presentBias.level) + b.presentBias.level;
+  document.getElementById("bias-present").className = "bias-level " + b.presentBias.color;
+
+  const alertCard = document.getElementById("bias-alert-card");
+  const alertText = document.getElementById("bias-alert-text");
+  if(b.overall >= 60){
+    alertCard.className = "card insight-card danger";
+    alertText.textContent = `Indikasi bias perilaku tinggi (skor ${b.overall}). Rasio utangmu ${(b.debtRatio*100).toFixed(0)}% dan tingkat tabunganmu ${(b.savingsRate*100).toFixed(0)}% dari cashflow — kombinasi ini sering berkorelasi dengan keputusan finansial impulsif.`;
+  } else if(b.overall >= 30){
+    alertCard.className = "card insight-card warn";
+    alertText.textContent = `Indikasi bias perilaku sedang (skor ${b.overall}). Ada ruang untuk memperbaiki konsistensi menabung dan mengelola ekspektasi target finansial.`;
+  } else {
+    alertCard.className = "card insight-card";
+    alertText.textContent = `Indikasi bias perilaku rendah (skor ${b.overall}). Pola keuanganmu menunjukkan kebiasaan yang cukup disiplin.`;
+  }
+
+  const coaching = [];
+  if(b.fomo.score >= 60) coaching.push({icon:"🧠", title:"Terapkan cooling-off 48 jam", sub:"Sebelum menambah utang atau membeli aset baru, tunggu 2 hari."});
+  if(b.lossAversion.score >= 60) coaching.push({icon:"💧", title:"Bangun dana darurat likuid", sub:"Buffer kas tipis membuatmu rentan menahan aset saat krisis."});
+  if(b.overconfidence.score >= 60) coaching.push({icon:"🎯", title:"Sesuaikan target pensiunmu", sub:"Target saat ini jauh melampaui kapasitas menabungmu — pertimbangkan direvisi bertahap."});
+  if(b.presentBias.score >= 60) coaching.push({icon:"⏳", title:"Otomatiskan tabungan", sub:"Set auto-debit di awal bulan agar tidak tergoda pengeluaran jangka pendek."});
+  if(coaching.length === 0) coaching.push({icon:"✅", title:"Pertahankan kebiasaan ini", sub:"Tidak ada indikasi bias signifikan dari data saat ini."});
+
+  const list = document.getElementById("bias-coaching-list");
+  list.innerHTML = "";
+  coaching.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "card action-card";
+    el.innerHTML = `<span class="action-icon">${c.icon}</span><div><div class="action-title">${c.title}</div><div class="action-sub">${c.sub}</div></div>`;
+    list.appendChild(el);
+  });
+
+  renderBiasScenarios(b);
+}
+
+function renderBiasScenarios(b){
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const yearsLeft = Math.max(profile.retirementAge - profile.age, 1);
+  const survivalDays = computeSurvivalDays();
+  const debtPct = (b.debtRatio*100).toFixed(0);
+  const savingsPct = (b.savingsRate*100).toFixed(0);
+
+  const scenarios = [
+    {
+      key: "fomo", title: "FOMO / Investasi Impulsif", level: b.fomo.level, color: b.fomo.color,
+      scenario: b.fomo.score >= 60
+        ? `Dengan rasio utang ${debtPct}% dan tingkat tabungan hanya ${savingsPct}%, pola ini mirip investor yang sering "all-in" saat melihat aset sedang naik tajam, lalu menambah utang untuk ikut tren — tanpa buffer yang cukup jika harga berbalik turun.`
+        : `Rasio utang dan tabunganmu (${debtPct}% / ${savingsPct}%) menunjukkan pola pengambilan keputusan yang cukup terkendali, tidak menunjukkan ciri investasi impulsif berbasis tren jangka pendek.`,
+      example: b.fomo.score >= 60
+        ? "Contoh konkret: melihat saham/kripto naik 30% dalam sebulan, lalu membeli dalam jumlah besar memakai dana darurat atau menambah utang — tanpa riset atau rencana keluar yang jelas."
+        : "Contoh sehat: tetap pada rencana alokasi awal meski melihat berita tren investasi yang sedang viral."
+    },
+    {
+      key: "loss", title: "Loss Aversion (Menahan Aset)", level: b.lossAversion.level, color: b.lossAversion.color,
+      scenario: b.lossAversion.score >= 60
+        ? `Buffer likuiditasmu saat ini hanya cukup untuk ${survivalDays} hari tanpa penghasilan. Kondisi likuiditas tipis ini sering membuat orang menahan aset yang merugi (berharap "balik modal") alih-alih cut-loss, karena tidak ada bantalan finansial lain.`
+        : `Buffer likuiditasmu (${survivalDays} hari) cukup memadai, mengurangi tekanan psikologis untuk menahan aset yang sedang merugi hanya karena takut mengakui kerugian.`,
+      example: b.lossAversion.score >= 60
+        ? "Contoh konkret: tetap memegang saham yang turun 40% selama bertahun-tahun karena 'belum rugi kalau belum dijual', padahal dana tersebut lebih dibutuhkan untuk dana darurat."
+        : "Contoh sehat: menjual aset merugi jika fundamentalnya memburuk, dan mengalihkan ke instrumen yang lebih sesuai tujuan."
+    },
+    {
+      key: "overconf", title: "Overconfidence (Target Berlebih)", level: b.overconfidence.level, color: b.overconfidence.color,
+      scenario: b.overconfidence.score >= 60
+        ? `Target pensiunmu (${fmtRp(profile.pensionTarget)}) jauh melampaui kapasitas tabungan saat ini. Untuk menutup gap ${fmtRp(gap)} dalam ${yearsLeft} tahun dibutuhkan kontribusi tambahan besar — pola ini mirip menetapkan target tanpa mempertimbangkan kapasitas riil.`
+        : `Target pensiunmu proporsional dengan kapasitas tabungan saat ini, menunjukkan perencanaan yang realistis terhadap kemampuan finansialmu.`,
+      example: b.overconfidence.score >= 60
+        ? "Contoh konkret: menargetkan pensiun dini di usia 45 dengan aset saat ini, tanpa menyesuaikan gaya hidup atau menaikkan kontribusi tabungan secara signifikan."
+        : "Contoh sehat: target finansial disesuaikan berkala berdasarkan kondisi pendapatan dan pengeluaran aktual."
+    },
+    {
+      key: "present", title: "Present Bias (Kurang Menabung)", level: b.presentBias.level, color: b.presentBias.color,
+      scenario: b.presentBias.score >= 60
+        ? `Tingkat tabunganmu hanya ${savingsPct}% dari cashflow bulanan. Pola ini menunjukkan kecenderungan memprioritaskan konsumsi/kenyamanan saat ini dibanding manfaat finansial jangka panjang.`
+        : `Tingkat tabunganmu ${savingsPct}% dari cashflow menunjukkan kamu cukup disiplin menyisihkan untuk masa depan, tidak didominasi oleh kebutuhan konsumsi jangka pendek.`,
+      example: b.presentBias.score >= 60
+        ? "Contoh konkret: menunda mulai investasi karena 'nanti saja kalau gaji naik', padahal menabung kecil secara konsisten sejak dini punya dampak compound yang lebih besar."
+        : "Contoh sehat: tetap konsisten menabung/investasi meski ada godaan pengeluaran gaya hidup jangka pendek."
+    }
+  ];
+
+  const container = document.getElementById("bias-scenario-list");
+  container.innerHTML = "";
+  scenarios.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.style.marginBottom = "10px";
+    el.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:13px; font-weight:700;">${s.title}</span>
+        <span class="bias-level ${s.color}">${s.level}</span>
+      </div>
+      <div style="font-size:12px; color:var(--sub); line-height:1.6; margin-bottom:8px;">${s.scenario}</div>
+      <div style="font-size:11.5px; color:var(--faint); line-height:1.6; border-top:1px solid var(--line-soft); padding-top:8px;">${s.example}</div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+// ---------- Action cards (derived from alerts + goals, with detail content) ----------
+function buildActionCards(){
+  const cards = [];
+  const debtRatio = computeDebtRatio();
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const survivalDays = computeSurvivalDays();
+  const savingsRate = profile.cashflowMonthly > 0 ? profile.monthlySavings / profile.cashflowMonthly : 0;
+
+  if(gap > 0){
+    const yearsLeft = Math.max(profile.retirementAge - profile.age, 1);
+    const neededMonthly = gap / (yearsLeft * 12);
+    cards.push({
+      icon:"🎯", title:"Tambah tabungan pensiun", sub:`Kejar gap ${fmtRp(gap)} sebelum usia ${profile.retirementAge}`,
+      why: `Dengan proyeksi saat ini, dana pensiunmu diperkirakan kurang ${fmtRp(gap)} dari kebutuhan pada usia ${profile.retirementAge}. Sisa waktu ${yearsLeft} tahun untuk menutup gap ini.`,
+      steps: [
+        `Tambah kontribusi pensiun sekitar ${fmtRpFull(neededMonthly)}/bulan di atas tabungan rutinmu saat ini.`,
+        "Pertimbangkan instrumen dengan return lebih tinggi (reksa dana saham/campuran) jika horizon masih lebih dari 10 tahun.",
+        "Tinjau ulang proyeksi ini setiap 6 bulan di menu Pension Gap untuk memastikan masih on-track.",
+        "Jika kenaikan kontribusi terasa berat, mulai bertahap — misalnya naikkan 1% dari gaji tiap 3 bulan."
+      ]
+    });
+  }
+  if(debtRatio > 40){
+    cards.push({
+      icon:"💳", title:"Turunkan rasio utang", sub:`Saat ini ${debtRatio.toFixed(0)}%, target di bawah 40%`,
+      why: `Rasio utang terhadap aset yang tinggi (${debtRatio.toFixed(0)}%) membatasi fleksibilitas finansialmu dan meningkatkan risiko saat suku bunga naik atau pendapatan terganggu.`,
+      steps: [
+        "Identifikasi utang dengan bunga tertinggi (kartu kredit, pinjaman online) dan prioritaskan pelunasannya lebih dulu (metode avalanche).",
+        "Hindari menambah cicilan/utang baru selama 6-12 bulan ke depan.",
+        `Alokasikan minimal 10% dari cashflow bulanan (~${fmtRpFull(profile.cashflowMonthly*0.1)}) khusus untuk percepatan pelunasan pokok.`,
+        "Pertimbangkan konsolidasi utang jika ada opsi bunga lebih rendah dari bank/lembaga resmi."
+      ]
+    });
+  }
+  if(profile.monthlySavings <= 0){
+    cards.push({
+      icon:"💰", title:"Mulai dana darurat", sub:"Targetkan 500rb/bulan sebagai langkah awal",
+      why: "Kamu belum mengalokasikan tabungan bulanan. Tanpa dana darurat, kondisi finansialmu rentan terhadap kejutan seperti kehilangan pekerjaan atau biaya medis mendadak.",
+      steps: [
+        "Mulai dari nominal kecil yang realistis, misalnya Rp500.000/bulan, lalu naikkan bertahap.",
+        "Targetkan dana darurat setara 3-6 bulan pengeluaran rutin sebagai tahap pertama.",
+        "Simpan di rekening terpisah yang mudah dicairkan tapi tidak tercampur dengan rekening harian.",
+        "Otomatiskan transfer di tanggal gajian agar konsisten tanpa perlu diingat manual."
+      ]
+    });
+  }
+  if(survivalDays < 90 && profile.monthlySavings > 0){
+    cards.push({
+      icon:"🛟", title:"Perkuat buffer likuiditas", sub:`Saat ini hanya bertahan ${survivalDays} hari tanpa penghasilan`,
+      why: `Simulasi stress test menunjukkan kamu hanya bisa bertahan ${survivalDays} hari jika kehilangan penghasilan. Idealnya buffer ini mencapai 90+ hari (3 bulan).`,
+      steps: [
+        "Prioritaskan menambah aset likuid (tabungan, deposito jangka pendek) sebelum menambah investasi jangka panjang.",
+        "Hitung ulang pengeluaran wajib bulanan dan pastikan buffer bisa menutupinya minimal 3 bulan.",
+        "Pertimbangkan asuransi pendapatan (income protection) jika tersedia dari kantor atau mandiri."
+      ]
+    });
+  }
+  if(profile.goals && profile.goals.includes("family")){
+    cards.push({
+      icon:"🛡️", title:"Cek proteksi keluarga", sub:"Pastikan dana darurat & asuransi jiwa memadai",
+      why: "Kamu menandai proteksi keluarga sebagai salah satu tujuan utama. Ini butuh kombinasi dana darurat dan proteksi asuransi yang memadai, bukan hanya tabungan/investasi.",
+      steps: [
+        "Hitung kebutuhan uang pertanggungan asuransi jiwa: idealnya 5-10x penghasilan tahunan jika ada tanggungan.",
+        "Pastikan ada asuransi kesehatan yang mencakup rawat inap untuk seluruh anggota keluarga.",
+        "Siapkan dokumen penting (wasiat, daftar aset) agar mudah diakses keluarga jika terjadi hal darurat."
+      ]
+    });
+  }
+  if(profile.goals && profile.goals.includes("invest")){
+    cards.push({
+      icon:"📊", title:"Review alokasi portofolio", sub:"Sesuaikan dengan profil risiko " + profile.riskProfile.toLowerCase(),
+      why: `Profil risikomu saat ini "${profile.riskProfile}". Alokasi portofolio yang tidak sesuai profil risiko bisa membuatmu panik jual saat pasar turun, atau justru terlalu konservatif untuk mengejar tujuan jangka panjang.`,
+      steps: [
+        profile.riskProfile === "Konservatif" ? "Pertimbangkan alokasi dominan pada deposito, obligasi pemerintah, dan reksa dana pasar uang." :
+        profile.riskProfile === "Agresif" ? "Pertimbangkan alokasi lebih besar pada saham/ETF pertumbuhan, dengan tetap menyisakan buffer likuid." :
+        "Pertimbangkan alokasi campuran 40-60% saham/reksa dana saham dan sisanya obligasi/pasar uang.",
+        "Rebalancing portofolio minimal setahun sekali agar proporsi tetap sesuai target.",
+        "Jika belum yakin dengan profil risikomu, ikuti tes risk profile di menu Profil."
+      ]
+    });
+  }
+  if(cards.length === 0){
+    cards.push({
+      icon:"✅", title:"Kondisi keuanganmu stabil", sub:"Terus pantau secara rutin di dashboard ini",
+      why: "Tidak ada indikator risiko signifikan yang terdeteksi dari data yang kamu masukkan saat ini.",
+      steps: [
+        "Tinjau kembali profil keuanganmu setiap 3-6 bulan atau setelah perubahan besar (naik gaji, pindah kerja, dll).",
+        "Pertimbangkan menaikkan target tabungan secara bertahap seiring kenaikan pendapatan.",
+        "Jaga konsistensi kontribusi pensiun dan investasi jangka panjang."
+      ]
+    });
+  }
+  return cards.slice(0, 5);
+}
+let lastActionCards = [];
+function openActionDetail(index){
+  const card = lastActionCards[index];
+  if(!card) return;
+  document.getElementById("action-detail-icon").textContent = card.icon;
+  document.getElementById("action-detail-title").textContent = card.title;
+  document.getElementById("action-detail-sub").textContent = card.sub;
+  document.getElementById("action-detail-why").textContent = card.why || "—";
+  const stepsList = document.getElementById("action-detail-steps");
+  stepsList.innerHTML = "";
+  (card.steps || []).forEach((step, i) => {
+    const el = document.createElement("div");
+    el.className = "card";
+    el.style.marginBottom = "10px";
+    el.innerHTML = `<div style="display:flex; gap:10px;"><span style="font-weight:800; color:var(--blue-dark); flex-shrink:0;">${i+1}.</span><span style="font-size:12.5px; color:var(--sub); line-height:1.6;">${step}</span></div>`;
+    stepsList.appendChild(el);
+  });
+  goTo("action-detail");
+}
+
+// ---------- Canvas chart ----------
+let chartScaleInfo = null;
+function drawChart(){
+  const canvas = document.getElementById("lifepath-canvas");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  const padLeft = 44, padRight = 8, padTop = 8, padBottom = 8;
+  ctx.clearRect(0,0,w,h);
+
+  const series = [
+    { data: mcResults.optimistic.median, color: "#34d399" },
+    { data: mcResults.base.median, color: "#3b82f6" },
+    { data: mcResults.crisis.median, color: "#f87171", dashed: true }
+  ];
+  const allVals = series.flatMap(s => s.data);
+  const min = Math.min(...allVals, 0);
+  const max = Math.max(...allVals);
+  const n = series[0].data.length;
+  const xStep = (w - padLeft - padRight) / (n-1);
+  const yScale = v => h - padBottom - ((v-min)/((max-min)||1)) * (h - padTop - padBottom);
+
+  // gridlines + Y-axis labels (fixes P1#5: chart had no readable Y-axis values)
+  ctx.strokeStyle = "#1a2a4d";
+  ctx.lineWidth = 1;
+  ctx.font = "9px Inter, sans-serif";
+  ctx.fillStyle = "#8892b0";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  for(let f=0; f<=1; f+=0.5){
+    const y = padTop + f*(h-padTop-padBottom);
+    ctx.beginPath(); ctx.moveTo(padLeft,y); ctx.lineTo(w-padRight,y); ctx.stroke();
+    const val = max - f*(max-min);
+    ctx.fillText(fmtRp(val), padLeft - 6, y);
+  }
+
+  series.forEach(s => {
+    ctx.beginPath();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.setLineDash(s.dashed ? [5,4] : []);
+    s.data.forEach((v,i) => {
+      const x = padLeft + i*xStep, y = yScale(v);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  chartScaleInfo = { padLeft, padRight, xStep, n, canvasW: w, series };
+}
+
+// ---------- Chart tap/hover tooltip (fixes P1#5: no interactivity on chart) ----------
+function setupChartInteraction(){
+  const canvas = document.getElementById("lifepath-canvas");
+  const tooltip = document.getElementById("chart-tooltip");
+  if(!canvas || canvas.dataset.wired) return;
+  canvas.dataset.wired = "1";
+
+  function showTooltipAt(clientX){
+    if(!chartScaleInfo) return;
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = rect.width / chartScaleInfo.canvasW;
+    const xInCanvas = (clientX - rect.left) / scaleX;
+    let idx = Math.round((xInCanvas - chartScaleInfo.padLeft) / chartScaleInfo.xStep);
+    idx = Math.max(0, Math.min(chartScaleInfo.n - 1, idx));
+    const year = new Date().getFullYear() + idx;
+    const baseVal = chartScaleInfo.series[1].data[idx];
+    tooltip.innerHTML = `<strong style="color:#e7ecf7;">${year}</strong><br/><span style="color:#60a5fa;">Basis: ${fmtRp(baseVal)}</span>`;
+    const leftPct = (idx / (chartScaleInfo.n-1)) * 100;
+    tooltip.style.display = "block";
+    tooltip.style.left = `clamp(4px, ${leftPct}% , calc(100% - 110px))`;
+    tooltip.style.top = "4px";
+  }
+  function hideTooltip(){ tooltip.style.display = "none"; }
+
+  canvas.addEventListener("mousemove", (e) => showTooltipAt(e.clientX));
+  canvas.addEventListener("mouseleave", hideTooltip);
+  canvas.addEventListener("touchstart", (e) => { showTooltipAt(e.touches[0].clientX); }, {passive:true});
+  canvas.addEventListener("touchmove", (e) => { showTooltipAt(e.touches[0].clientX); }, {passive:true});
+  canvas.addEventListener("touchend", () => setTimeout(hideTooltip, 1500));
+}
+function setScenario(sc){
+  currentScenario = sc;
+  ["optimistic","base","crisis"].forEach(s => {
+    document.getElementById("tab-"+s).classList.remove("active-opt","active-base","active-crisis");
+  });
+  document.getElementById("tab-"+sc).classList.add(sc==="optimistic" ? "active-opt" : sc==="base" ? "active-base" : "active-crisis");
+}
+
+// ---------- Screen updaters ----------
+function updateLifepathScreen(){
+  // Slider range now scales with the user's own cashflow (fixes P2#17: fixed
+  // Rp30jt max didn't reflect reality for higher-income users, and didn't
+  // constrain lower-income users to a sensible range either).
+  const dynamicMax = Math.max(Math.round((profile.cashflowMonthly * 0.7) / 100000) * 100000, 1000000);
+  const savingsSlider = document.getElementById("sl-savings");
+  savingsSlider.max = dynamicMax;
+  savingsSlider.value = Math.min(profile.monthlySavings, dynamicMax);
+  document.getElementById("savings-slider-hint").textContent = `Maksimum diset ke 70% dari cashflow bulananmu (${fmtRp(profile.cashflowMonthly)}).`;
+
+  document.getElementById("sl-return").value = profile.annualReturn;
+  document.getElementById("sl-retire").value = profile.retirementAge;
+  document.getElementById("lbl-savings").textContent = fmtRpFull(profile.monthlySavings);
+  document.getElementById("lbl-return").textContent = profile.annualReturn.toFixed(1) + "%";
+  document.getElementById("lbl-retire").textContent = profile.retirementAge + " thn";
+  updateReturnRateWarning();
+
+  const loadingEl = document.getElementById("chart-loading");
+  loadingEl.style.display = "flex";
+  const now = new Date().getFullYear();
+  document.getElementById("axis-start").textContent = now;
+  document.getElementById("axis-mid").textContent = now + 15;
+  document.getElementById("axis-end").textContent = now + 30;
+
+  // Yield to the render thread first so the loading indicator actually paints
+  // before the synchronous Monte Carlo computation blocks the main thread.
+  setTimeout(() => {
+    recomputeSimulation();
+    drawChart();
+    setupChartInteraction();
+    document.getElementById("final-optimistic").textContent = fmtRp(mcResults.optimistic.median[30]);
+    document.getElementById("final-base").textContent = fmtRp(mcResults.base.median[30]);
+    document.getElementById("final-crisis").textContent = fmtRp(mcResults.crisis.median[30]);
+    loadingEl.style.display = "none";
+  }, 20);
+}
+function updateReturnRateWarning(){
+  const hint = document.getElementById("return-slider-hint");
+  if(profile.annualReturn > 15){
+    hint.style.display = "block";
+    hint.textContent = `⚠ Return di atas 15%/tahun secara konsisten jarang tercapai secara realistis untuk portofolio umum. Gunakan dengan hati-hati sebagai skenario optimis, bukan asumsi utama.`;
+  } else {
+    hint.style.display = "none";
+  }
+}
+function onParamChange(){
+  profile.monthlySavings = Number(document.getElementById("sl-savings").value);
+  profile.annualReturn = Number(document.getElementById("sl-return").value);
+  profile.retirementAge = Number(document.getElementById("sl-retire").value);
+  document.getElementById("lbl-savings").textContent = fmtRpFull(profile.monthlySavings);
+  document.getElementById("lbl-return").textContent = profile.annualReturn.toFixed(1) + "%";
+  document.getElementById("lbl-retire").textContent = profile.retirementAge + " thn";
+  updateReturnRateWarning();
+  updateLifepathScreen();
+  updatePensionScreen();
+  updateDashboard();
+  saveProfile();
+}
+
+// ---------- AI Insights (multiple, derived from real data, cycle-able) ----------
+let dashInsights = [];
+let currentInsightIndex = 0;
+
+function buildInsights(){
+  const insights = [];
+  const debtRatio = computeDebtRatio();
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const pensionProgress = profile.pensionTarget > 0 ? (profile.pensionCurrent / profile.pensionTarget) * 100 : 0;
+  const savingsRate = profile.cashflowMonthly > 0 ? (profile.monthlySavings / profile.cashflowMonthly) * 100 : 0;
+  const survivalDays = computeSurvivalDays();
+  const kprImpact = Math.round((profile.liabilities * 0.0025) / 12 / 1000) * 1000;
+  const yearsLeft = Math.max(profile.retirementAge - profile.age, 1);
+
+  // Macro-linked insight
+  if(profile.liabilities > 0){
+    insights.push({
+      level: "warn",
+      text: `Simulasi BI rate naik 25bps bulan ini. Dengan liabilitas ${fmtRp(profile.liabilities)}, cicilanmu berpotensi naik sekitar ${fmtRpFull(kprImpact)}/bulan. Jika terjadi 2x kenaikan berturut-turut, dampaknya bisa mencapai ${fmtRpFull(kprImpact*2)}/bulan — pastikan buffer cashflow-mu cukup.`
+    });
+  }
+
+  // Pension trajectory insight
+  if(gap > 0){
+    const neededMonthly = gap / (yearsLeft * 12);
+    insights.push({
+      level: "warn",
+      text: `Pada laju tabungan saat ini, dana pensiunmu diproyeksikan ${pensionProgress.toFixed(0)}% dari target di usia ${profile.retirementAge}. Untuk menutup gap ${fmtRp(gap)} dalam ${yearsLeft} tahun, kamu perlu menambah sekitar ${fmtRpFull(neededMonthly)}/bulan dari kontribusi saat ini.`
+    });
+  } else {
+    insights.push({
+      level: "good",
+      text: `Proyeksi dana pensiunmu sudah on-track melampaui target pada usia ${profile.retirementAge}. Dengan asumsi return ${profile.annualReturn}%/tahun tetap konsisten, kamu punya ruang untuk mempertimbangkan pensiun lebih awal atau menambah tujuan finansial lain.`
+    });
+  }
+
+  // Debt trend insight
+  if(debtRatio > 40){
+    insights.push({
+      level: "danger",
+      text: `Rasio utangmu ${debtRatio.toFixed(0)}% dari total aset, melebihi ambang sehat 40%. Simulasi menunjukkan jika suku bunga naik 200bps, beban cicilan bulananmu bisa bertambah signifikan. Prioritaskan pelunasan utang berbunga tinggi dalam 3-6 bulan ke depan.`
+    });
+  }
+
+  // Savings rate insight
+  insights.push({
+    level: savingsRate >= 20 ? "good" : "warn",
+    text: savingsRate >= 20
+      ? `Kamu menabung ${savingsRate.toFixed(0)}% dari cashflow bulanan — di atas rata-rata rekomendasi 20%. Jika dipertahankan selama ${yearsLeft} tahun ke depan dengan return ${profile.annualReturn}%/tahun, proyeksi net worth skenario basis mencapai sekitar ${mcResults ? fmtRp(mcResults.base.median[Math.min(30,yearsLeft)]) : '—'}.`
+      : `Tingkat tabunganmu ${savingsRate.toFixed(0)}% dari cashflow, di bawah rekomendasi 20%. Menaikkan 5 poin persentase saja (~${fmtRpFull(profile.cashflowMonthly*0.05)}/bulan) bisa mempercepat pencapaian target finansialmu secara signifikan dalam simulasi jangka panjang.`
+  });
+
+  // Liquidity/survival insight
+  insights.push({
+    level: survivalDays >= 90 ? "good" : "danger",
+    text: survivalDays >= 90
+      ? `Buffer likuiditasmu mampu menutupi ${survivalDays} hari pengeluaran tanpa penghasilan — melampaui standar aman 90 hari (3 bulan). Ini memberi ruang aman jika terjadi guncangan ekonomi mendadak.`
+      : `Stress test menunjukkan kamu hanya bertahan ${survivalDays} hari tanpa penghasilan, di bawah standar aman 90 hari. Prioritaskan menambah aset likuid sebelum menambah investasi jangka panjang baru.`
+  });
+
+  // Crisis scenario insight (uses MC results if available)
+  if(mcResults){
+    const baseAt10 = mcResults.base.median[10];
+    const crisisAt10 = mcResults.crisis.median[10];
+    const drawdownPct = baseAt10 > 0 ? ((baseAt10 - crisisAt10) / baseAt10) * 100 : 0;
+    insights.push({
+      level: "warn",
+      text: `Dalam skenario krisis (resesi, guncangan pasar), simulasi menunjukkan net worth-mu pada tahun ke-10 bisa lebih rendah ${drawdownPct.toFixed(0)}% dibanding skenario basis (${fmtRp(crisisAt10)} vs ${fmtRp(baseAt10)}). Diversifikasi dan dana darurat yang kuat membantu meredam dampak ini.`
+    });
+  }
+
+  return insights;
+}
+function renderCurrentInsight(){
+  if(dashInsights.length === 0) dashInsights = buildInsights();
+  if(currentInsightIndex >= dashInsights.length) currentInsightIndex = 0;
+  if(currentInsightIndex < 0) currentInsightIndex = dashInsights.length - 1;
+
+  const insight = dashInsights[currentInsightIndex];
+  const insightCard = document.getElementById("dash-insight-card");
+  const insightText = document.getElementById("dash-insight");
+  insightText.textContent = insight.text;
+  insightCard.className = "card insight-card " + (insight.level === "danger" ? "danger" : insight.level === "warn" ? "warn" : "");
+  document.getElementById("insight-counter").textContent = `${currentInsightIndex+1}/${dashInsights.length}`;
+}
+function cycleInsight(dir){
+  currentInsightIndex += dir;
+  renderCurrentInsight();
+}
+
+function updateDashboard(){
+  document.getElementById("dash-name").textContent = profile.name;
+  document.getElementById("dash-avatar").textContent = profile.name.split(" ").map(p=>p[0]).join("").slice(0,2).toUpperCase();
+  document.getElementById("dash-networth").textContent = fmtRp(profile.netWorth);
+  document.getElementById("dash-cashflow").textContent = fmtRp(profile.cashflowMonthly);
+  document.getElementById("dash-cashflow-note").textContent = profile.cashflowMonthly >= profile.monthlySavings ? "Surplus terhadap tabungan" : "Defisit — tinjau anggaran";
+
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  document.getElementById("dash-pensiongap").textContent = gap > 0 ? "-" + fmtRp(gap) : fmtRp(Math.abs(gap));
+  document.getElementById("dash-pensiongap-note").textContent = gap > 0 ? "⚠ Perlu aksi" : "✓ Tercapai";
+  document.getElementById("dash-risk").textContent = profile.riskProfile;
+  const dashBias = computeBehavioralProfile();
+  document.getElementById("dash-risk-sub").textContent = `FOMO: ${dashBias.fomo.level} · Present Bias: ${dashBias.presentBias.level}`;
+
+  const score = computeHealthScore();
+  const scoreEl = document.getElementById("dash-health-score");
+  scoreEl.textContent = score;
+  scoreEl.className = "health-score-value " + (score >= 70 ? "green" : score >= 45 ? "amber" : "red");
+  document.getElementById("dash-target-year").textContent = (new Date().getFullYear() + (profile.retirementAge - profile.age)) + " Readiness";
+  document.getElementById("dash-health-note").textContent = score >= 70 ? "Kondisi keuangan sehat" : score >= 45 ? "Perlu perbaikan bertahap" : "Perlu perhatian segera";
+  document.getElementById("dash-health-note").className = "card-sub " + (score >= 70 ? "green" : score >= 45 ? "amber" : "red");
+
+  const alerts = buildAlerts();
+
+  // Ensure Monte Carlo results are available for insight generation (compute if not already run this session)
+  if(!mcResults) recomputeSimulation();
+  dashInsights = buildInsights();
+  currentInsightIndex = 0;
+  renderCurrentInsight();
+
+  const actionList = document.getElementById("dash-action-list");
+  actionList.innerHTML = "";
+  lastActionCards = buildActionCards();
+  lastActionCards.forEach((card, i) => {
+    const el = document.createElement("div");
+    el.className = "card action-card";
+    el.onclick = () => openActionDetail(i);
+    el.innerHTML = `<span class="action-icon">${card.icon}</span><div style="flex:1;"><div class="action-title">${card.title}</div><div class="action-sub">${card.sub}</div></div><span style="color:var(--faint); font-size:14px;">›</span>`;
+    actionList.appendChild(el);
+  });
+
+  renderNotifications();
+}
+
+function updatePensionScreen(){
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const progress = profile.pensionTarget > 0 ? (profile.pensionCurrent / profile.pensionTarget) * 100 : 0;
+  document.getElementById("pension-age").textContent = profile.retirementAge;
+  document.getElementById("pension-current").textContent = fmtRp(profile.pensionCurrent);
+  document.getElementById("pension-target").textContent = fmtRp(profile.pensionTarget);
+
+  const gapEl = document.getElementById("pension-gap");
+  gapEl.textContent = gap > 0 ? "-" + fmtRp(gap) : "+" + fmtRp(Math.abs(gap));
+  gapEl.className = "card-value " + (gap > 0 ? "red" : "green");
+
+  const progressPct = Math.min(progress,100);
+  const progressColor = progressPct >= 70 ? "var(--green)" : progressPct >= 30 ? "var(--amber)" : "var(--red)";
+  const progressIcon = progressPct >= 70 ? "✓" : progressPct >= 30 ? "⚠" : "✕";
+  document.getElementById("pension-progress-label").textContent = `${progressIcon} Dana terkumpul (${progressPct.toFixed(0)}%)`;
+  document.getElementById("pension-gap-label").textContent = gap > 0 ? `Gap (${(100-progressPct).toFixed(0)}%)` : "Target tercapai";
+  const barEl = document.getElementById("pension-progress-bar");
+  barEl.style.width = progressPct + "%";
+  barEl.style.background = progressColor;
+  document.getElementById("pension-networth").textContent = fmtRp(profile.netWorth);
+  document.getElementById("pension-userage").textContent = profile.age;
+  document.getElementById("pension-savings-rate").textContent = fmtRp(profile.monthlySavings, false);
+
+  const statusCard = document.getElementById("pension-status-card");
+  const statusText = document.getElementById("pension-status-text");
+  if(gap > 0){
+    const yearsLeft = Math.max(profile.retirementAge - profile.age, 1);
+    const neededMonthly = gap / (yearsLeft * 12);
+    statusCard.style.background = "var(--amber-bg)"; statusCard.style.border = "1px solid var(--amber-border)";
+    statusText.style.color = "var(--amber)";
+    statusText.innerHTML = `⚠ Untuk menutup gap ${fmtRp(gap)} dalam ${yearsLeft} tahun, kamu perlu menabung tambahan sekitar ${fmtRpFull(neededMonthly)}/bulan di atas kontribusi saat ini.`;
+  } else {
+    statusCard.style.background = "var(--green-bg)"; statusCard.style.border = "1px solid var(--green-border)";
+    statusText.style.color = "var(--green)";
+    statusText.innerHTML = `✓ Proyeksi dana pensiunmu sudah memenuhi target. Pertahankan kontribusi rutin.`;
+  }
+}
+
+// ---------- Rencana hub screen (fixes nav gap + goal progress tracking) ----------
+const GOAL_META = {
+  property: { icon: "🏠", label: "Beli Rumah & Properti", targetYears: 5 },
+  retire:   { icon: "🌴", label: "Pensiun Dini & Bebas Finansial", targetYears: null },
+  invest:   { icon: "📈", label: "Investasi & Kembangkan Aset", targetYears: 10 },
+  family:   { icon: "👨‍👩‍👧", label: "Proteksi Keluarga (Dana Darurat)", targetYears: 2 }
+};
+function updateRencanaScreen(){
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const pensionProgress = profile.pensionTarget > 0 ? Math.min((profile.pensionCurrent/profile.pensionTarget)*100, 100) : 0;
+  document.getElementById("rencana-pension-preview").textContent = gap > 0
+    ? `${pensionProgress.toFixed(0)}% tercapai, gap ${fmtRp(gap)}`
+    : "Target pensiun sudah tercapai ✓";
+
+  const b = computeBehavioralProfile();
+  document.getElementById("rencana-behavioral-preview").textContent = `Skor bias: ${b.overall}/100`;
+
+  if(!mcResults) recomputeSimulation();
+  const list = document.getElementById("rencana-goals-list");
+  list.innerHTML = "";
+  const goals = (profile.goals && profile.goals.length > 0) ? profile.goals : [];
+  if(goals.length === 0){
+    list.innerHTML = `<div class="empty-state">Belum ada tujuan finansial dipilih. Ubah lewat menu Profil.</div>`;
+    return;
+  }
+  goals.forEach(key => {
+    const meta = GOAL_META[key];
+    if(!meta) return;
+    let progressPct, statusText, statusColor;
+    if(key === "retire"){
+      progressPct = pensionProgress;
+      statusText = gap > 0 ? `${pensionProgress.toFixed(0)}% menuju target pensiun` : "Target tercapai";
+      statusColor = pensionProgress >= 70 ? "green" : pensionProgress >= 40 ? "amber" : "red";
+    } else if(key === "family"){
+      const survivalDays = computeSurvivalDays();
+      progressPct = Math.min((survivalDays/90)*100, 100);
+      statusText = `${survivalDays} dari 90 hari target buffer darurat`;
+      statusColor = survivalDays >= 90 ? "green" : survivalDays >= 45 ? "amber" : "red";
+    } else if(key === "invest" || key === "property"){
+      const yearsElapsed = Math.min(meta.targetYears, 10);
+      const projectedThen = mcResults.base.median[yearsElapsed] || profile.netWorth;
+      const growthRatio = profile.netWorth > 0 ? Math.min((profile.netWorth/projectedThen)*100, 100) : 0;
+      progressPct = Math.min(Math.max((profile.monthlySavings/Math.max(profile.cashflowMonthly,1))*150, 15), 95);
+      statusText = `Estimasi tercapai dalam ~${meta.targetYears} tahun pada laju tabungan saat ini`;
+      statusColor = profile.monthlySavings > 0 ? "blue-t" : "amber";
+    } else {
+      progressPct = 20; statusText = "Sedang berjalan"; statusColor = "blue-t";
+    }
+    const el = document.createElement("div");
+    el.className = "card";
+    el.style.marginBottom = "10px";
+    el.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:13px; font-weight:700;">${meta.icon} ${meta.label}</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:${progressPct}%;"></div></div>
+      <div class="card-sub ${statusColor}">${statusText}</div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function updateTwinScreen(){
+  const ratio = computeDebtRatio();
+  document.getElementById("twin-name").textContent = profile.name.split(" ")[0] + " — Digital Twin";
+  document.getElementById("twin-assets").textContent = fmtRp(profile.assets);
+  document.getElementById("twin-liab").textContent = fmtRp(profile.liabilities);
+  const ratioEl = document.getElementById("twin-ratio");
+  ratioEl.textContent = ratio.toFixed(0) + "%";
+  ratioEl.className = "card-value " + (ratio > 40 ? "amber" : "green");
+  document.getElementById("twin-ratio-note").textContent = ratio > 40 ? "⚠ Rekomendasi <40%" : "✓ Sehat";
+
+  const survival = computeSurvivalDays();
+  document.getElementById("twin-survival").textContent = survival + " hari";
+
+  const kprStress = Math.round((profile.liabilities * 0.02) / 12 / 1000) * 1000;
+  document.getElementById("twin-stress-rate").textContent = "Cicilan +" + fmtRpFull(kprStress) + "/bln";
+  document.getElementById("twin-stress-job").textContent = survival >= 90 ? `Bertahan ${survival} hari ✓` : `Bertahan ${survival} hari ⚠`;
+  document.getElementById("twin-stress-job").className = "impact-value " + (survival >= 90 ? "green" : "amber");
+
+  const tags = document.getElementById("twin-tags");
+  tags.innerHTML = "";
+  const riskTagText = profile.riskProfile + " risk" + (profile.riskVerified ? " ✓" : "");
+  [`${profile.age} thn`, riskTagText, profile.city].forEach(t => {
+    const s = document.createElement("span");
+    s.className = "tag"; s.textContent = t;
+    tags.appendChild(s);
+  });
+}
+
+// ---------- Macro data simulation (seeded, refreshable) ----------
+let macroState = null; // { biRate, biChange, inflation, inflationChange, usdIdr, usdIdrChange, oil, oilChange, riskLevel, updatedAt }
+let macroSeedCounter = 7;
+
+function generateMacroSnapshot(seed){
+  const rand = mulberry32(seed);
+  const biRate = +(6.0 + rand() * 1.0).toFixed(2);
+  const biChange = Math.round((rand() - 0.3) * 60); // bps, biased slightly up
+  const inflation = +(2.5 + rand() * 2.0).toFixed(2);
+  const inflationChange = +((rand() - 0.4) * 1.0).toFixed(1);
+  const usdIdr = Math.round(15800 + rand() * 900);
+  const usdIdrChange = Math.round((rand() - 0.4) * 250);
+  const oil = +(75 + rand() * 20).toFixed(1);
+  const oilChange = +((rand() - 0.5) * 4).toFixed(1);
+  const riskScore = rand();
+  const riskLevel = riskScore > 0.8 ? 3 : riskScore > 0.55 ? 2 : riskScore > 0.3 ? 1 : 0; // index into Rendah/Sedang/Tinggi/Ekstrem
+  return { biRate, biChange, inflation, inflationChange, usdIdr, usdIdrChange, oil, oilChange, riskLevel, updatedAt: new Date() };
+}
+function refreshMacroData(){
+  macroSeedCounter += 1;
+  macroState = generateMacroSnapshot(Date.now() % 100000 + macroSeedCounter);
+  renderMacroScreen();
+  showToast("Data pasar disimulasikan ulang");
+}
+function timeAgoLabel(date){
+  const diffSec = Math.floor((Date.now() - date.getTime())/1000);
+  if(diffSec < 10) return "Diperbarui baru saja";
+  if(diffSec < 60) return `Diperbarui ${diffSec} detik lalu`;
+  const diffMin = Math.floor(diffSec/60);
+  return `Diperbarui ${diffMin} menit lalu`;
+}
+function renderMacroScreen(){
+  if(!macroState) macroState = generateMacroSnapshot(macroSeedCounter);
+  const m = macroState;
+
+  document.getElementById("macro-bi-rate").textContent = m.biRate.toFixed(2) + "%";
+  document.getElementById("macro-bi-change").innerHTML = macroChangeHtml(m.biChange, "bps");
+  document.getElementById("macro-inflation").textContent = m.inflation.toFixed(2) + "%";
+  document.getElementById("macro-inflation-change").innerHTML = macroChangeHtml(m.inflationChange, "%");
+  document.getElementById("macro-usdidr").textContent = m.usdIdr.toLocaleString("id-ID");
+  document.getElementById("macro-usdidr-change").innerHTML = macroChangeHtml(m.usdIdrChange, "");
+  document.getElementById("macro-oil").textContent = "$" + m.oil.toFixed(1);
+  document.getElementById("macro-oil-change").innerHTML = macroChangeHtml(m.oilChange, "", true);
+
+  const riskLabels = ["Rendah","Sedang","Tinggi","Ekstrem"];
+  document.getElementById("macro-risk-label").textContent = riskLabels[m.riskLevel].toUpperCase();
+  const bar = document.getElementById("macro-risk-bar");
+  bar.querySelectorAll(".risk-seg").forEach((seg,i) => seg.classList.toggle("active", i === m.riskLevel));
+
+  document.getElementById("macro-updated").textContent = timeAgoLabel(m.updatedAt);
+
+  const kprImpact = Math.round((profile.liabilities * (m.biChange > 0 ? 0.002 : 0.0005)) / 1000);
+  document.getElementById("macro-impact-kpr").textContent = m.biChange > 0 ? `+Rp ${kprImpact}rb` : `Rp ${kprImpact}rb (turun)`;
+}
+function macroChangeHtml(value, unit, isPriceDollar=false){
+  const up = value > 0;
+  const cls = up ? "macro-change-up" : "macro-change-down";
+  const arrow = up ? "↑" : value < 0 ? "↓" : "→";
+  const sign = up ? "+" : "";
+  const display = isPriceDollar ? `${sign}$${Math.abs(value).toFixed(1)}` : `${sign}${value}${unit}`;
+  return `<span class="${cls}">${arrow} ${display}</span>`;
+}
+function updateMacroScreen(){
+  renderMacroScreen();
+}
+
+function updateSettingsScreen(){
+  document.getElementById("settings-name").textContent = profile.name;
+  document.getElementById("settings-age").textContent = profile.age + " tahun";
+  document.getElementById("settings-city").textContent = profile.city;
+  document.getElementById("settings-assets").textContent = fmtRp(profile.assets);
+  document.getElementById("settings-liabilities").textContent = fmtRp(profile.liabilities);
+  document.getElementById("settings-cashflow").textContent = fmtRp(profile.cashflowMonthly);
+  document.getElementById("settings-savings").textContent = fmtRp(profile.monthlySavings);
+  const mode = (window.storage && window.storage.set) ? "Penyimpanan aplikasi (window.storage) — tersinkron di sesi ini." : "localStorage browser ini — data hanya tersimpan di perangkat & browser yang sama.";
+  document.getElementById("storage-mode").textContent = mode;
+  drawNetWorthHistory();
+}
+
+function openEditProfile(){
+  document.getElementById("edit-name").value = profile.name;
+  document.getElementById("edit-age").value = profile.age;
+  document.getElementById("edit-city").value = profile.city;
+  document.getElementById("edit-risk").value = profile.riskProfile;
+  document.getElementById("edit-assets").value = profile.assets.toLocaleString("id-ID");
+  document.getElementById("edit-liabilities").value = profile.liabilities.toLocaleString("id-ID");
+  document.getElementById("edit-cashflow").value = profile.cashflowMonthly.toLocaleString("id-ID");
+  document.getElementById("edit-savings").value = profile.monthlySavings.toLocaleString("id-ID");
+  document.getElementById("edit-pension-target").value = profile.pensionTarget.toLocaleString("id-ID");
+  document.getElementById("edit-pension-current").value = profile.pensionCurrent.toLocaleString("id-ID");
+  document.getElementById("settings-view-body").style.display = "none";
+  document.getElementById("settings-edit-body").style.display = "block";
+}
+function closeEditProfile(){
+  document.getElementById("settings-view-body").style.display = "block";
+  document.getElementById("settings-edit-body").style.display = "none";
+}
+function saveEditProfile(){
+  let valid = true;
+  const name = document.getElementById("edit-name").value.trim();
+  const age = Number(document.getElementById("edit-age").value);
+  const city = document.getElementById("edit-city").value.trim();
+  const risk = document.getElementById("edit-risk").value;
+  const assets = parseRupiah(document.getElementById("edit-assets").value);
+  const liabilities = parseRupiah(document.getElementById("edit-liabilities").value);
+  const cashflow = parseRupiah(document.getElementById("edit-cashflow").value);
+  const savings = parseRupiah(document.getElementById("edit-savings").value);
+  const pensionTarget = parseRupiah(document.getElementById("edit-pension-target").value);
+  const pensionCurrent = parseRupiah(document.getElementById("edit-pension-current").value);
+
+  const ageInvalid = isNaN(age) || age < 17 || age > 80;
+  toggleFieldError("edit-age", "edit-err-age", ageInvalid);
+  if(ageInvalid) valid = false;
+
+  const assetsInvalid = isNaN(assets) || assets < 0;
+  toggleFieldError("edit-assets", "edit-err-assets", assetsInvalid);
+  if(assetsInvalid) valid = false;
+
+  const liabInvalid = isNaN(liabilities) || liabilities < 0;
+  toggleFieldError("edit-liabilities", "edit-err-liabilities", liabInvalid);
+  if(liabInvalid) valid = false;
+
+  const cashflowInvalid = isNaN(cashflow);
+  toggleFieldError("edit-cashflow", "edit-err-cashflow", cashflowInvalid);
+  if(cashflowInvalid) valid = false;
+
+  const savingsInvalid = isNaN(savings) || savings < 0;
+  toggleFieldError("edit-savings", "edit-err-savings", savingsInvalid);
+  if(savingsInvalid) valid = false;
+
+  const targetInvalid = isNaN(pensionTarget) || pensionTarget <= 0;
+  toggleFieldError("edit-pension-target", "edit-err-pension-target", targetInvalid);
+  if(targetInvalid) valid = false;
+
+  const currentInvalid = isNaN(pensionCurrent) || pensionCurrent < 0;
+  toggleFieldError("edit-pension-current", "edit-err-pension-current", currentInvalid);
+  if(currentInvalid) valid = false;
+
+  if(name.length === 0) valid = false;
+  if(city.length === 0) valid = false;
+  if(!valid) return;
+
+  const netWorthChanged = (assets - liabilities) !== profile.netWorth;
+
+  profile.name = name;
+  profile.age = age;
+  profile.city = city;
+  profile.riskProfile = risk;
+  profile.assets = assets;
+  profile.liabilities = liabilities;
+  profile.netWorth = assets - liabilities;
+  profile.cashflowMonthly = cashflow;
+  profile.monthlySavings = savings;
+  profile.pensionTarget = pensionTarget;
+  profile.pensionCurrent = pensionCurrent;
+
+  if(netWorthChanged) recordNetWorthSnapshot();
+  saveProfile();
+  refreshAllScreens();
+  closeEditProfile();
+  showToast("Perubahan tersimpan");
+}
+
+// ---------- Net worth history ----------
+const HISTORY_KEY = "finsight_networth_history_v1";
+let netWorthHistory = [];
+
+function recordNetWorthSnapshot(){
+  netWorthHistory.push({ t: Date.now(), value: profile.netWorth });
+  if(netWorthHistory.length > 50) netWorthHistory = netWorthHistory.slice(-50);
+  saveNetWorthHistory();
+}
+async function saveNetWorthHistory(){
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set(HISTORY_KEY, JSON.stringify(netWorthHistory));
+    } else {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(netWorthHistory));
+    }
+  } catch(e){ /* non-critical */ }
+}
+async function loadNetWorthHistory(){
+  try{
+    if(window.storage && window.storage.get){
+      const res = await window.storage.get(HISTORY_KEY);
+      if(res && res.value){ netWorthHistory = JSON.parse(res.value); return; }
+    }
+  } catch(e){ /* not found yet */ }
+  try{
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if(raw) netWorthHistory = JSON.parse(raw);
+  } catch(e){ /* ignore */ }
+}
+function drawNetWorthHistory(){
+  const canvas = document.getElementById("networth-history-canvas");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height, pad = 8;
+  ctx.clearRect(0,0,w,h);
+
+  const emptyNote = document.getElementById("history-empty-note");
+  const points = [...netWorthHistory, { t: Date.now(), value: profile.netWorth }];
+
+  if(points.length < 2){
+    emptyNote.textContent = "Riwayat akan muncul di sini setiap kali kamu mengubah data aset/liabilitas.";
+    document.getElementById("history-axis-start").textContent = "";
+    document.getElementById("history-axis-end").textContent = "";
+    ctx.strokeStyle = "#1a2a4d";
+    ctx.beginPath(); ctx.moveTo(pad, h/2); ctx.lineTo(w-pad, h/2); ctx.stroke();
+    return;
+  }
+  emptyNote.textContent = `${points.length} titik data tersimpan.`;
+
+  const vals = points.map(p => p.value);
+  const min = Math.min(...vals, 0);
+  const max = Math.max(...vals);
+  const xStep = (w - pad*2) / (points.length - 1);
+  const yScale = v => h - pad - ((v-min)/((max-min)||1)) * (h - pad*2);
+
+  ctx.strokeStyle = "#3b82f6";
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  points.forEach((p,i) => {
+    const x = pad + i*xStep, y = yScale(p.value);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  const fmtDate = (t) => new Date(t).toLocaleDateString("id-ID", { day:"2-digit", month:"short" });
+  document.getElementById("history-axis-start").textContent = fmtDate(points[0].t);
+  document.getElementById("history-axis-end").textContent = fmtDate(points[points.length-1].t);
+}
+
+// ---------- AI Assistant (rule-based, answers from real profile data) ----------
+let chatHistory = [];
+const CHAT_HISTORY_KEY = "finsight_chat_history_v1";
+
+const CHAT_QUICK_REPLIES = [
+  { label: "Net worth saya?", intent: "networth" },
+  { label: "Gap pensiun saya?", intent: "pension" },
+  { label: "Rasio utang saya?", intent: "debt" },
+  { label: "Skor kesehatanku?", intent: "health" },
+  { label: "Profil risikoku apa?", intent: "risk" },
+  { label: "Apa saran untukku?", intent: "advice" }
+];
+// Contextual follow-up chips shown after a topic is asked, so quick replies
+// change based on conversation state instead of staying static (fixes P2#16).
+const CHAT_FOLLOWUPS = {
+  networth: [{ label: "Simulasi 30 tahun?", intent: "simulation" }, { label: "Rasio utang saya?", intent: "debt" }],
+  pension: [{ label: "Apa saran untukku?", intent: "advice" }, { label: "Simulasi 30 tahun?", intent: "simulation" }],
+  debt: [{ label: "Skor kesehatanku?", intent: "health" }, { label: "Apa saran untukku?", intent: "advice" }],
+  health: [{ label: "Apa saran untukku?", intent: "advice" }, { label: "Cek perilaku finansialku?", intent: "behavioral" }],
+  risk: [{ label: "Simulasi 30 tahun?", intent: "simulation" }, { label: "Apa saran untukku?", intent: "advice" }],
+  advice: [{ label: "Gap pensiun saya?", intent: "pension" }, { label: "Cek perilaku finansialku?", intent: "behavioral" }],
+  simulation: [{ label: "Net worth saya?", intent: "networth" }, { label: "Apa saran untukku?", intent: "advice" }],
+  behavioral: [{ label: "Apa saran untukku?", intent: "advice" }, { label: "Skor kesehatanku?", intent: "health" }],
+  cashflow: [{ label: "Apa saran untukku?", intent: "advice" }, { label: "Skor kesehatanku?", intent: "health" }],
+  macro: [{ label: "Rasio utang saya?", intent: "debt" }, { label: "Simulasi 30 tahun?", intent: "simulation" }]
+};
+let usedQuickReplyIntents = [];
+
+function openChatPanel(){
+  document.getElementById("chat-panel").classList.add("open");
+  if(chatHistory.length === 0){
+    pushChatMessage("bot", `Halo${profile ? ", " + profile.name.split(" ")[0] : ""}! Aku Sahabat FInSight. Aku bisa jawab pertanyaan soal net worth, pension gap, rasio utang, skor kesehatan finansial, profil risiko, dan simulasi berdasarkan data yang sudah kamu masukkan. Coba tanya sesuatu, atau pilih salah satu di bawah.`);
+    usedQuickReplyIntents = [];
+  }
+  renderQuickReplies();
+  setTimeout(() => document.getElementById("chat-input").focus(), 200);
+}
+function closeChatPanel(){
+  document.getElementById("chat-panel").classList.remove("open");
+}
+function updateChatFabVisibility(){
+  document.getElementById("chat-fab").classList.toggle("hidden", !profile);
+}
+
+// ---------- Draggable chat FAB (user can drag it anywhere within the screen) ----------
+const FAB_POSITION_KEY = "finsight_fab_position_v1";
+let fabDragState = { dragging:false, moved:false, startX:0, startY:0, origLeft:0, origTop:0 };
+let suppressFabClick = false;
+
+function setupChatFabDrag(){
+  const fab = document.getElementById("chat-fab");
+  const container = document.getElementById("phone-shell");
+  if(!fab || !container || fab.dataset.dragWired) return;
+  fab.dataset.dragWired = "1";
+  loadFabPosition(fab);
+
+  fab.addEventListener("pointerdown", (e) => {
+    const rect = fab.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    fabDragState.dragging = true;
+    fabDragState.moved = false;
+    fabDragState.startX = e.clientX;
+    fabDragState.startY = e.clientY;
+    fabDragState.origLeft = rect.left - containerRect.left;
+    fabDragState.origTop = rect.top - containerRect.top;
+    fab.setPointerCapture(e.pointerId);
+  });
+
+  fab.addEventListener("pointermove", (e) => {
+    if(!fabDragState.dragging) return;
+    const dx = e.clientX - fabDragState.startX;
+    const dy = e.clientY - fabDragState.startY;
+    if(!fabDragState.moved && (Math.abs(dx) > 5 || Math.abs(dy) > 5)){
+      fabDragState.moved = true;
+      fab.classList.add("dragging");
+    }
+    if(!fabDragState.moved) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const fabRect = fab.getBoundingClientRect();
+    let newLeft = fabDragState.origLeft + dx;
+    let newTop = fabDragState.origTop + dy;
+    // Keep the FAB fully inside the phone screen bounds
+    newLeft = Math.max(8, Math.min(newLeft, containerRect.width - fabRect.width - 8));
+    newTop = Math.max(8, Math.min(newTop, containerRect.height - fabRect.height - 8));
+
+    fab.style.left = newLeft + "px";
+    fab.style.top = newTop + "px";
+    fab.style.right = "auto";
+    fab.style.bottom = "auto";
+  });
+
+  function endDrag(){
+    if(!fabDragState.dragging) return;
+    fabDragState.dragging = false;
+    fab.classList.remove("dragging");
+    if(fabDragState.moved){
+      // A drag just happened — swallow the synthesized click that follows
+      // so it doesn't also open the chat panel unintentionally.
+      suppressFabClick = true;
+      setTimeout(() => { suppressFabClick = false; }, 50);
+      saveFabPosition(fab.style.left, fab.style.top);
+    }
+    fabDragState.moved = false;
+  }
+  fab.addEventListener("pointerup", endDrag);
+  fab.addEventListener("pointercancel", endDrag);
+
+  // A plain click (including keyboard Enter/Space, which don't go through
+  // pointer events) opens the chat, unless it followed a drag.
+  fab.addEventListener("click", (e) => {
+    if(suppressFabClick){ e.preventDefault(); return; }
+    openChatPanel();
+  });
+}
+async function saveFabPosition(left, top){
+  try{
+    const data = JSON.stringify({ left, top });
+    if(window.storage && window.storage.set) await window.storage.set(FAB_POSITION_KEY, data);
+    else localStorage.setItem(FAB_POSITION_KEY, data);
+  } catch(e){ /* non-critical */ }
+}
+async function loadFabPosition(fab){
+  try{
+    let raw = null;
+    if(window.storage && window.storage.get){
+      const res = await window.storage.get(FAB_POSITION_KEY);
+      raw = res ? res.value : null;
+    } else {
+      raw = localStorage.getItem(FAB_POSITION_KEY);
+    }
+    if(raw){
+      const pos = JSON.parse(raw);
+      fab.style.left = pos.left;
+      fab.style.top = pos.top;
+      fab.style.right = "auto";
+      fab.style.bottom = "auto";
+    }
+  } catch(e){ /* no saved position yet — keep default corner placement */ }
+}
+
+function pushChatMessage(sender, text){
+  chatHistory.push({ sender, text, t: Date.now() });
+  renderChatMessages();
+  saveChatHistory();
+}
+function renderChatMessages(){
+  const container = document.getElementById("chat-messages");
+  container.innerHTML = "";
+  chatHistory.forEach(m => {
+    const el = document.createElement("div");
+    el.className = "chat-bubble " + (m.sender === "user" ? "user" : "bot");
+    el.innerHTML = m.text;
+    container.appendChild(el);
+  });
+  container.scrollTop = container.scrollHeight;
+}
+function renderQuickReplies(){
+  const container = document.getElementById("chat-quickreplies");
+  container.innerHTML = "";
+  const remaining = CHAT_QUICK_REPLIES.filter(qr => !usedQuickReplyIntents.includes(qr.intent));
+  const toShow = remaining.length > 0 ? remaining : CHAT_QUICK_REPLIES;
+  toShow.forEach(qr => {
+    const chip = document.createElement("button");
+    chip.className = "chat-chip";
+    chip.textContent = qr.label;
+    chip.onclick = () => handleChatIntent(qr.intent, qr.label);
+    container.appendChild(chip);
+  });
+}
+function renderFollowupReplies(lastIntent){
+  const container = document.getElementById("chat-quickreplies");
+  container.innerHTML = "";
+  const followups = CHAT_FOLLOWUPS[lastIntent] || [];
+  followups.forEach(qr => {
+    const chip = document.createElement("button");
+    chip.className = "chat-chip";
+    chip.textContent = qr.label;
+    chip.onclick = () => handleChatIntent(qr.intent, qr.label);
+    container.appendChild(chip);
+  });
+  // Always leave a way back to the main topic list
+  const moreChip = document.createElement("button");
+  moreChip.className = "chat-chip";
+  moreChip.textContent = "Topik lain";
+  moreChip.onclick = () => renderQuickReplies();
+  container.appendChild(moreChip);
+}
+
+function sendChatMessage(){
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim();
+  if(text.length === 0) return;
+  pushChatMessage("user", escapeHtml(text));
+  input.value = "";
+  const intent = detectChatIntent(text);
+  setTimeout(() => respondToIntent(intent, text), 350);
+}
+function handleChatIntent(intent, label){
+  pushChatMessage("user", escapeHtml(label));
+  if(!usedQuickReplyIntents.includes(intent)) usedQuickReplyIntents.push(intent);
+  setTimeout(() => respondToIntent(intent, label), 350);
+}
+function escapeHtml(str){
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function detectChatIntent(text){
+  const t = text.toLowerCase();
+  if(/net\s*worth|kekayaan bersih|total aset bersih/.test(t)) return "networth";
+  if(/pensiun|pension/.test(t)) return "pension";
+  if(/utang|liabilitas|debt|cicilan|kpr/.test(t)) return "debt";
+  if(/skor|health score|kesehatan finansial/.test(t)) return "health";
+  if(/risiko|risk profile|profil risiko/.test(t)) return "risk";
+  if(/saran|rekomendasi|advice|harus apa|apa yang harus/.test(t)) return "advice";
+  if(/simulasi|proyeksi|masa depan|30 tahun|lifepath/.test(t)) return "simulation";
+  if(/bias|perilaku|fomo|behavioral/.test(t)) return "behavioral";
+  if(/cashflow|arus kas|tabungan/.test(t)) return "cashflow";
+  if(/halo|hai|hi|pagi|siang|malam/.test(t)) return "greeting";
+  if(/makro|bi rate|inflasi|kurs|dollar/.test(t)) return "macro";
+  if(/terima kasih|makasih|thanks/.test(t)) return "thanks";
+  return "unknown";
+}
+
+function respondToIntent(intent, originalText){
+  if(!profile){
+    pushChatMessage("bot", "Sepertinya kamu belum menyelesaikan onboarding. Lengkapi profil dulu supaya aku bisa jawab berdasarkan data keuanganmu.");
+    return;
+  }
+  let reply = "";
+  const debtRatio = computeDebtRatio();
+  const gap = profile.pensionTarget - profile.pensionCurrent;
+  const pensionProgress = profile.pensionTarget > 0 ? (profile.pensionCurrent/profile.pensionTarget)*100 : 0;
+  const health = computeHealthScoreDetail();
+  const b = computeBehavioralProfile();
+  const yearsLeft = Math.max(profile.retirementAge - profile.age, 1);
+  const survivalDays = computeSurvivalDays();
+
+  switch(intent){
+    case "networth":
+      reply = `Net worth kamu saat ini <strong>${fmtRp(profile.netWorth)}</strong> (total aset ${fmtRp(profile.assets)} dikurangi liabilitas ${fmtRp(profile.liabilities)}). Lihat proyeksinya 30 tahun ke depan di menu <strong>Simulasi</strong>.`;
+      break;
+    case "pension":
+      reply = gap > 0
+        ? `Proyeksi dana pensiunmu <strong>${pensionProgress.toFixed(0)}%</strong> dari target, dengan gap sekitar <strong>${fmtRp(gap)}</strong>. Untuk menutupnya dalam ${yearsLeft} tahun, kamu perlu tambahan tabungan sekitar ${fmtRpFull(gap/(yearsLeft*12))}/bulan. Detail lengkap ada di menu Pension Gap.`
+        : `Kabar baik — proyeksi dana pensiunmu sudah <strong>memenuhi target</strong> (${pensionProgress.toFixed(0)}% dari kebutuhan). Pertahankan kontribusi rutinmu.`;
+      break;
+    case "debt":
+      reply = debtRatio > 40
+        ? `Rasio utangmu <strong>${debtRatio.toFixed(0)}%</strong> dari total aset — di atas batas sehat 40%. Ini berarti liabilitas ${fmtRp(profile.liabilities)} dari total aset ${fmtRp(profile.assets)}. Aku sarankan cek menu Digital Twin untuk stress test dampaknya.`
+        : `Rasio utangmu <strong>${debtRatio.toFixed(0)}%</strong> dari total aset — masih dalam batas sehat (di bawah 40%). Bagus, pertahankan.`;
+      break;
+    case "health":
+      reply = `Skor kesehatan finansialmu <strong>${health.total}/100</strong>. Rinciannya: Rasio Utang ${health.components[0].points}/${health.components[0].max}, Tabungan ${health.components[1].points}/${health.components[1].max}, Pensiun ${health.components[2].points}/${health.components[2].max}, Buffer Cashflow ${health.components[3].points}/${health.components[3].max}. Buka menu Dashboard → tap kartu skor untuk rincian & saran perbaikan.`;
+      break;
+    case "risk":
+      reply = `Profil risiko investasimu saat ini <strong>${profile.riskProfile}</strong>. Kalau belum yakin ini cocok, kamu bisa ikuti tes risk profile 5 pertanyaan di menu Profil kapan saja.`;
+      break;
+    case "advice":
+      const cards = buildActionCards();
+      const top = cards[0];
+      reply = `Berdasarkan data terbaru, prioritas utamamu: <strong>${top.title}</strong> — ${top.sub}. Buka menu Dashboard dan tap kartu aksi ini untuk lihat langkah lengkapnya. Ada ${cards.length} rekomendasi lain juga menunggumu di sana.`;
+      break;
+    case "simulation":
+      if(!mcResults) recomputeSimulation();
+      reply = `Simulasi 30 tahun ke depan (skenario basis) memproyeksikan net worth-mu mencapai <strong>${fmtRp(mcResults.base.median[30])}</strong>. Skenario optimis: ${fmtRp(mcResults.optimistic.median[30])}, skenario krisis: ${fmtRp(mcResults.crisis.median[30])}. Kamu bisa ubah parameter tabungan & return di menu Simulasi untuk lihat dampaknya secara real-time.`;
+      break;
+    case "behavioral":
+      reply = `Skor indikasi bias perilakumu <strong>${b.overall}/100</strong>. FOMO: ${b.fomo.level}, Loss Aversion: ${b.lossAversion.level}, Overconfidence: ${b.overconfidence.level}, Present Bias: ${b.presentBias.level}. Ini proksi dari data keuanganmu, bukan kuis psikologis — lihat detail skenario di menu Perilaku.`;
+      break;
+    case "cashflow":
+      reply = `Cashflow bersihmu <strong>${fmtRp(profile.cashflowMonthly)}/bulan</strong>, dengan tabungan rutin ${fmtRp(profile.monthlySavings)}/bulan (${((profile.monthlySavings/Math.max(profile.cashflowMonthly,1))*100).toFixed(0)}% dari cashflow). Buffer likuiditasmu diperkirakan cukup untuk <strong>${survivalDays} hari</strong> tanpa penghasilan.`;
+      break;
+    case "macro":
+      reply = `Data makro di menu Macro Intelligence (BI Rate, inflasi, kurs, harga minyak) bersifat <strong>simulasi</strong>, bukan data live dari Bank Indonesia/BPS. Tapi dampaknya ke cicilanmu dihitung nyata dari data liabilitasmu — cek di menu Macro.`;
+      break;
+    case "greeting":
+      reply = `Halo${profile ? ", " + profile.name.split(" ")[0] : ""}! Ada yang bisa aku bantu soal kondisi keuanganmu?`;
+      break;
+    case "thanks":
+      reply = "Sama-sama! Jangan ragu tanya lagi kapan saja.";
+      break;
+    default:
+      reply = `Aku belum punya jawaban spesifik untuk itu — aku hanya bisa menjawab dari data yang ada di aplikasi ini (net worth, pensiun, utang, skor kesehatan, profil risiko, simulasi, perilaku, cashflow, dan data makro). Coba pilih salah satu topik di bawah, atau tanya dengan kata kunci yang lebih spesifik.`;
+  }
+  pushChatMessage("bot", reply);
+  if(CHAT_FOLLOWUPS[intent]){
+    renderFollowupReplies(intent);
+  } else {
+    renderQuickReplies();
+  }
+}
+
+async function saveChatHistory(){
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set(CHAT_HISTORY_KEY, JSON.stringify(chatHistory.slice(-40)));
+    } else {
+      localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistory.slice(-40)));
+    }
+  } catch(e){ /* non-critical */ }
+}
+async function loadChatHistory(){
+  try{
+    if(window.storage && window.storage.get){
+      const res = await window.storage.get(CHAT_HISTORY_KEY);
+      if(res && res.value){ chatHistory = JSON.parse(res.value); return; }
+    }
+  } catch(e){ /* not found yet */ }
+  try{
+    const raw = localStorage.getItem(CHAT_HISTORY_KEY);
+    if(raw) chatHistory = JSON.parse(raw);
+  } catch(e){ /* ignore */ }
+}
+
+// ---------- Notifications ----------
+function renderNotifications(){
+  notifications = buildAlerts();
+  hasUnreadNotif = notifications.some(a => a.level === "danger" || a.level === "warn");
+  document.getElementById("notif-dot").style.display = hasUnreadNotif ? "block" : "none";
+
+  const list = document.getElementById("notif-list");
+  list.innerHTML = "";
+  if(notifications.length === 0){
+    list.innerHTML = `<div class="empty-state">Tidak ada notifikasi saat ini.</div>`;
+    return;
+  }
+  notifications.forEach(n => {
+    const color = n.level === "danger" ? "var(--red)" : n.level === "warn" ? "var(--amber)" : "var(--green)";
+    const el = document.createElement("div");
+    el.className = "notif-item";
+    el.innerHTML = `
+      <div class="dot" style="background:${color};"></div>
+      <div>
+        <div class="notif-item-title">${n.title}</div>
+        <div class="notif-item-body">${n.body}</div>
+        <div class="notif-item-time">${n.time}</div>
+      </div>`;
+    list.appendChild(el);
+  });
+}
+function openNotifPanel(){ document.getElementById("notif-panel").classList.add("open"); }
+function closeNotifPanel(){ document.getElementById("notif-panel").classList.remove("open"); }
+
+// ---------- Toast ----------
+let toastTimer = null;
+function showToast(text, icon="✓"){
+  const toast = document.getElementById("toast");
+  document.getElementById("toast-text").textContent = text;
+  toast.querySelector(".toast-icon").textContent = icon;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+// ---------- Risk Profile Quiz (5 questions, AI-style scoring rubric) ----------
+const RISK_QUIZ = [
+  {
+    q: "Berapa lama horizon waktu utama investasimu sebelum dana ini dibutuhkan?",
+    options: [
+      { text: "Kurang dari 2 tahun", score: 1 },
+      { text: "2–5 tahun", score: 2 },
+      { text: "5–10 tahun", score: 3 },
+      { text: "Lebih dari 10 tahun", score: 4 }
+    ]
+  },
+  {
+    q: "Jika portofolio investasimu turun 20% dalam sebulan, apa reaksimu?",
+    options: [
+      { text: "Segera jual semua untuk hindari kerugian lebih besar", score: 1 },
+      { text: "Jual sebagian untuk mengurangi risiko", score: 2 },
+      { text: "Tahan dan tunggu pemulihan pasar", score: 3 },
+      { text: "Tambah investasi karena harga sedang murah", score: 4 }
+    ]
+  },
+  {
+    q: "Seberapa berpengalaman kamu dengan produk investasi (saham, reksa dana, dll)?",
+    options: [
+      { text: "Belum pernah berinvestasi selain tabungan/deposito", score: 1 },
+      { text: "Pernah investasi di reksa dana pasar uang/obligasi", score: 2 },
+      { text: "Aktif di reksa dana saham atau ETF", score: 3 },
+      { text: "Aktif trading saham/kripto secara langsung", score: 4 }
+    ]
+  },
+  {
+    q: "Apa tujuan utama investasimu?",
+    options: [
+      { text: "Menjaga nilai uang agar tidak tergerus inflasi", score: 1 },
+      { text: "Pertumbuhan stabil untuk kebutuhan jangka menengah", score: 2 },
+      { text: "Pertumbuhan signifikan untuk kebebasan finansial", score: 3 },
+      { text: "Memaksimalkan return meski risiko tinggi", score: 4 }
+    ]
+  },
+  {
+    q: "Berapa persen dari total kekayaanmu yang siap dialokasikan ke instrumen berisiko (saham, dll)?",
+    options: [
+      { text: "Kurang dari 10%", score: 1 },
+      { text: "10–30%", score: 2 },
+      { text: "30–60%", score: 3 },
+      { text: "Lebih dari 60%", score: 4 }
+    ]
+  }
+];
+
+let quizAnswers = [];
+let quizCurrentIndex = 0;
+let quizReturnScreen = "onboarding-profile";
+
+function openRiskQuiz(returnScreen){
+  quizReturnScreen = returnScreen || "onboarding-profile";
+  quizAnswers = [];
+  quizCurrentIndex = 0;
+  renderQuizQuestion();
+  goTo("risk-quiz");
+}
+function closeRiskQuiz(){
+  goTo(quizReturnScreen);
+}
+function renderQuizQuestion(){
+  const total = RISK_QUIZ.length;
+  const q = RISK_QUIZ[quizCurrentIndex];
+  document.getElementById("quiz-progress-label").textContent = `Pertanyaan ${quizCurrentIndex+1} dari ${total}`;
+  document.getElementById("quiz-progress-bar").style.width = `${((quizCurrentIndex)/total)*100 + (100/total)}%`;
+  document.getElementById("quiz-question-text").textContent = q.q;
+
+  const list = document.getElementById("quiz-options-list");
+  list.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "goal-option";
+    btn.style.cursor = "pointer";
+    btn.innerHTML = `<div class="goal-text"><div class="goal-title">${opt.text}</div></div>`;
+    btn.onclick = () => selectQuizAnswer(opt.score);
+    list.appendChild(btn);
+  });
+
+  document.getElementById("quiz-back-btn").style.display = quizCurrentIndex > 0 ? "block" : "none";
+}
+function selectQuizAnswer(score){
+  quizAnswers[quizCurrentIndex] = score;
+  if(quizCurrentIndex < RISK_QUIZ.length - 1){
+    quizCurrentIndex++;
+    renderQuizQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+function quizGoBack(){
+  if(quizCurrentIndex > 0){
+    quizCurrentIndex--;
+    renderQuizQuestion();
+  }
+}
+let quizComputedResult = null;
+function finishQuiz(){
+  const totalScore = quizAnswers.reduce((a,b) => a+b, 0);
+  const maxScore = RISK_QUIZ.length * 4;
+  const pct = (totalScore / maxScore) * 100;
+
+  let profileResult, desc;
+  if(pct < 40){
+    profileResult = "Konservatif";
+    desc = "Kamu mengutamakan keamanan modal di atas potensi keuntungan tinggi. Cocok untuk instrumen rendah risiko seperti deposito, obligasi pemerintah, dan reksa dana pasar uang.";
+  } else if(pct < 70){
+    profileResult = "Moderat";
+    desc = "Kamu nyaman menyeimbangkan risiko dan potensi return. Cocok untuk kombinasi reksa dana campuran, obligasi korporasi, dan sebagian saham blue-chip.";
+  } else {
+    profileResult = "Agresif";
+    desc = "Kamu siap menerima volatilitas tinggi demi potensi pertumbuhan maksimal. Cocok untuk portofolio dominan saham, ETF sektor pertumbuhan, atau aset alternatif — dengan horizon waktu panjang.";
+  }
+
+  quizComputedResult = { profileResult, desc, totalScore, maxScore, pct };
+  document.getElementById("quiz-result-title").textContent = profileResult;
+  document.getElementById("quiz-result-desc").textContent = desc;
+  document.getElementById("quiz-result-score").textContent = `${totalScore} / ${maxScore}`;
+  document.getElementById("quiz-result-bar").style.width = pct + "%";
+
+  goTo("risk-result");
+}
+let riskProfileVerified = false;
+function applyQuizResult(){
+  if(!quizComputedResult) return;
+  riskProfileVerified = true;
+  if(quizReturnScreen === "onboarding-profile"){
+    goTo("onboarding-profile");
+    document.getElementById("in-risk").value = quizComputedResult.profileResult;
+    document.getElementById("onb-risk-verified-note").innerHTML = `✓ Terverifikasi: <strong>${quizComputedResult.profileResult}</strong> (skor ${quizComputedResult.totalScore}/${quizComputedResult.maxScore})`;
+  } else if(quizReturnScreen === "settings"){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen-settings").classList.add("active");
+    openEditProfile();
+    document.getElementById("edit-risk").value = quizComputedResult.profileResult;
+    if(profile) profile.riskVerified = true;
+  } else {
+    goTo(quizReturnScreen);
+  }
+  showToast(`Profil risiko: ${quizComputedResult.profileResult}`);
+}
+
+// ---------- Onboarding: goals ----------
+function renderGoals(){
+  const list = document.getElementById("goal-list");
+  list.innerHTML = "";
+  GOALS.forEach(g => {
+    const selected = onboardDraft.goals.includes(g.key);
+    const el = document.createElement("div");
+    el.className = "goal-option" + (selected ? " selected" : "");
+    el.onclick = () => toggleGoal(g.key);
+    el.innerHTML = `
+      <span class="goal-icon">${g.icon}</span>
+      <div class="goal-text">
+        <div class="goal-title">${g.title}</div>
+        <div class="goal-sub">${g.sub}</div>
+      </div>
+      <span class="goal-check ${selected ? 'checked' : ''}">${selected ? '✓' : ''}</span>
+    `;
+    list.appendChild(el);
+  });
+}
+function toggleGoal(key){
+  if(onboardDraft.goals.includes(key)) onboardDraft.goals = onboardDraft.goals.filter(k => k !== key);
+  else onboardDraft.goals.push(key);
+  renderGoals();
+  document.getElementById("goal-error").classList.remove("show");
+  saveOnboardDraft();
+}
+function submitGoals(){
+  if(onboardDraft.goals.length === 0){
+    document.getElementById("goal-error").classList.add("show");
+    return;
+  }
+  goTo("onboarding-profile");
+}
+
+// ---------- Onboarding: profile basics ----------
+function submitProfileBasics(){
+  let valid = true;
+  const name = document.getElementById("in-name").value.trim();
+  const age = Number(document.getElementById("in-age").value);
+  const city = document.getElementById("in-city").value.trim();
+  const risk = document.getElementById("in-risk").value;
+
+  toggleFieldError("in-name", "err-name", name.length === 0);
+  if(name.length === 0) valid = false;
+
+  const ageInvalid = isNaN(age) || age < 17 || age > 80;
+  toggleFieldError("in-age", "err-age", ageInvalid);
+  if(ageInvalid) valid = false;
+
+  toggleFieldError("in-city", "err-city", city.length === 0);
+  if(city.length === 0) valid = false;
+
+  if(!valid) return;
+
+  onboardDraft.name = name;
+  onboardDraft.age = age;
+  onboardDraft.city = city;
+  onboardDraft.riskProfile = risk;
+  onboardDraft.riskVerified = riskProfileVerified;
+  saveOnboardDraft();
+  goTo("onboarding-finance");
+}
+
+function submitFinanceBasics(){
+  let valid = true;
+  const assets = parseRupiah(document.getElementById("in-assets").value);
+  const liabilities = parseRupiah(document.getElementById("in-liabilities").value);
+  const cashflow = parseRupiah(document.getElementById("in-cashflow").value);
+  const savings = parseRupiah(document.getElementById("in-savings").value);
+
+  const assetsInvalid = isNaN(assets) || assets < 0;
+  toggleFieldError("in-assets", "err-assets", assetsInvalid);
+  if(assetsInvalid) valid = false;
+
+  const liabInvalid = isNaN(liabilities) || liabilities < 0;
+  toggleFieldError("in-liabilities", "err-liabilities", liabInvalid);
+  if(liabInvalid) valid = false;
+
+  const cashflowInvalid = isNaN(cashflow);
+  toggleFieldError("in-cashflow", "err-cashflow", cashflowInvalid);
+  if(cashflowInvalid) valid = false;
+
+  const savingsInvalid = isNaN(savings) || savings < 0;
+  toggleFieldError("in-savings", "err-savings", savingsInvalid);
+  if(savingsInvalid) valid = false;
+
+  if(!valid) return;
+
+  onboardDraft.assets = assets;
+  onboardDraft.liabilities = liabilities;
+  onboardDraft.cashflowMonthly = cashflow;
+  onboardDraft.monthlySavings = savings;
+  saveOnboardDraft();
+
+  const suggested = Math.max(cashflow * 12 * 15, 500000000);
+  document.getElementById("in-pension-target").value = Math.round(suggested).toLocaleString("id-ID");
+
+  goTo("onboarding-pension");
+}
+
+function submitPensionBasics(){
+  let valid = true;
+  const retirementAge = Number(document.getElementById("in-retire").value);
+  const pensionTarget = parseRupiah(document.getElementById("in-pension-target").value);
+  const pensionCurrent = parseRupiah(document.getElementById("in-pension-current").value);
+
+  const targetInvalid = isNaN(pensionTarget) || pensionTarget <= 0;
+  toggleFieldError("in-pension-target", "err-pension-target", targetInvalid);
+  if(targetInvalid) valid = false;
+
+  const currentInvalid = isNaN(pensionCurrent) || pensionCurrent < 0;
+  toggleFieldError("in-pension-current", "err-pension-current", currentInvalid);
+  if(currentInvalid) valid = false;
+
+  if(!valid) return;
+
+  profile = {
+    name: onboardDraft.name,
+    age: onboardDraft.age,
+    city: onboardDraft.city,
+    riskProfile: onboardDraft.riskProfile,
+    riskVerified: !!onboardDraft.riskVerified,
+    assets: onboardDraft.assets,
+    liabilities: onboardDraft.liabilities,
+    netWorth: onboardDraft.assets - onboardDraft.liabilities,
+    cashflowMonthly: onboardDraft.cashflowMonthly,
+    monthlySavings: onboardDraft.monthlySavings,
+    annualReturn: 8.0,
+    retirementAge: retirementAge,
+    pensionTarget: pensionTarget,
+    pensionCurrent: pensionCurrent,
+    goals: onboardDraft.goals
+  };
+
+  saveProfile();
+  clearOnboardDraft();
+  recordNetWorthSnapshot();
+  refreshAllScreens();
+  updateChatFabVisibility();
+  document.getElementById("celebration-name").textContent = profile.name.split(" ")[0] + "!";
+  goTo("celebration");
+  setTimeout(() => showToast("Tip: ikon Sahabat FInSight bisa digeser ke posisi lain 👆", "💡"), 1200);
+}
+
+function toggleFieldError(inputId, errorId, isInvalid){
+  document.getElementById(inputId).classList.toggle("error", isInvalid);
+  document.getElementById(errorId).classList.toggle("show", isInvalid);
+}
+
+// ---------- Reset ----------
+// ---------- Custom confirm modal (replaces window.confirm, fixes P2#15) ----------
+let confirmModalCallback = null;
+function showConfirmModal(title, body, onConfirm){
+  document.getElementById("confirm-modal-title").textContent = title;
+  document.getElementById("confirm-modal-body").textContent = body;
+  confirmModalCallback = onConfirm;
+  document.getElementById("confirm-modal-overlay").classList.add("open");
+}
+function closeConfirmModal(){
+  document.getElementById("confirm-modal-overlay").classList.remove("open");
+  confirmModalCallback = null;
+}
+function runConfirmModalCallback(){
+  const cb = confirmModalCallback;
+  closeConfirmModal();
+  if(cb) cb();
+}
+
+function confirmResetProfile(){
+  showConfirmModal(
+    "Hapus semua data?",
+    "Seluruh data profil, riwayat, dan percakapan akan dihapus dan tidak bisa dikembalikan. Kamu perlu mengisi ulang onboarding dari awal.",
+    resetProfile
+  );
+}
+async function resetProfile(){
+  profile = null;
+  onboardDraft = { goals: [] };
+  netWorthHistory = [];
+  chatHistory = [];
+  try{
+    if(window.storage && window.storage.delete){
+      await window.storage.delete(STORAGE_KEY);
+      await window.storage.delete(HISTORY_KEY);
+      await window.storage.delete(CHAT_HISTORY_KEY);
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(HISTORY_KEY);
+      localStorage.removeItem(CHAT_HISTORY_KEY);
+    }
+  } catch(e){ /* ignore missing key */ }
+  document.querySelectorAll(".text-input").forEach(el => el.value = "");
+  updateChatFabVisibility();
+  closeChatPanel();
+  goTo("splash");
+}
+
+// ---------- Navigation ----------
+function refreshAllScreens(){
+  if(!profile) return;
+  updateDashboard();
+  updateLifepathScreen();
+  updateBehavioralScreen();
+  updatePensionScreen();
+  updateRencanaScreen();
+  updateTwinScreen();
+  updateMacroScreen();
+  updateSettingsScreen();
+}
+function goTo(screenKey){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + screenKey).classList.add("active");
+  document.querySelectorAll(".jump-btn").forEach(b => b.classList.toggle("active", b.dataset.key === screenKey));
+  closeNotifPanel();
+  closeChatPanel();
+
+  if(!profile && !["splash","onboarding-goals","onboarding-profile","onboarding-finance","onboarding-pension","welcome","risk-quiz","risk-result"].includes(screenKey)){
+    return;
+  }
+  if(screenKey === "dashboard") updateDashboard();
+  if(screenKey === "health-detail") updateHealthDetailScreen();
+  if(screenKey === "lifepath") updateLifepathScreen();
+  if(screenKey === "behavioral") updateBehavioralScreen();
+  if(screenKey === "pension") updatePensionScreen();
+  if(screenKey === "rencana") updateRencanaScreen();
+  if(screenKey === "twin") updateTwinScreen();
+  if(screenKey === "macro") updateMacroScreen();
+  if(screenKey === "settings"){ closeEditProfile(); updateSettingsScreen(); }
+}
+
+function renderBottomNavs(){
+  ["dashboard","lifepath","rencana","twin","macro","settings","health-detail","action-detail","pension","behavioral"].forEach(hostKey => {
+    const host = document.getElementById("nav-" + hostKey);
+    if(!host) return;
+    host.innerHTML = "";
+    NAV_ITEMS.forEach(item => {
+      const btn = document.createElement("button");
+      btn.className = "nav-btn" + (item.key === hostKey ? " active" : "");
+      btn.innerHTML = `<span class="nav-icon">${item.icon}</span><span>${item.label}</span>`;
+      btn.onclick = () => goTo(item.key);
+      host.appendChild(btn);
+    });
+  });
+}
+function renderJumpNav(){
+  const host = document.getElementById("jumpnav");
+  host.innerHTML = "";
+  JUMP_ITEMS.forEach(([key,label]) => {
+    const btn = document.createElement("button");
+    btn.className = "jump-btn";
+    btn.textContent = label;
+    btn.dataset.key = key;
+    btn.onclick = () => goTo(key);
+    host.appendChild(btn);
+  });
+}
+
+// ---------- Number input formatting on blur ----------
+function attachCurrencyFormatting(){
+  ["in-assets","in-liabilities","in-cashflow","in-savings","in-pension-target","in-pension-current"].forEach(id => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener("blur", () => formatNumberInput(el));
+  });
+}
+
+// ---------- Persistence ----------
+async function saveProfile(){
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set(STORAGE_KEY, JSON.stringify(profile));
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    }
+  } catch(e){ /* storage not available; app still works this session */ }
+}
+async function loadProfile(){
+  try{
+    if(window.storage && window.storage.get){
+      const res = await window.storage.get(STORAGE_KEY);
+      if(res && res.value){ profile = JSON.parse(res.value); return true; }
+      return false;
+    }
+  } catch(e){ /* key not found yet */ }
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ profile = JSON.parse(raw); return true; }
+  } catch(e){ /* ignore */ }
+  return false;
+}
+async function saveOnboardDraft(){
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set(ONBOARD_DRAFT_KEY, JSON.stringify(onboardDraft));
+    } else {
+      localStorage.setItem(ONBOARD_DRAFT_KEY, JSON.stringify(onboardDraft));
+    }
+  } catch(e){ /* non-critical */ }
+}
+async function clearOnboardDraft(){
+  try{
+    if(window.storage && window.storage.delete){
+      await window.storage.delete(ONBOARD_DRAFT_KEY);
+    } else {
+      localStorage.removeItem(ONBOARD_DRAFT_KEY);
+    }
+  } catch(e){ /* ignore */ }
+}
+
+// ---------- Init ----------
+async function init(){
+  attachCurrencyFormatting();
+  renderGoals();
+  renderBottomNavs();
+  renderJumpNav();
+  setScenario("optimistic");
+  await loadNetWorthHistory();
+  await loadChatHistory();
+
+  const hasProfile = await loadProfile();
+  if(hasProfile && profile){
+    document.getElementById("welcome-name").textContent = `Halo kembali, ${profile.name.split(" ")[0]}!`;
+    refreshAllScreens();
+    goTo("welcome");
+  } else {
+    goTo("splash");
+  }
+  updateChatFabVisibility();
+  renderChatMessages();
+  setupChatFabDrag();
+}
+
+init();
+</script>
+</body>
+</html>
